@@ -30,6 +30,7 @@
       --shadow-lg:   0 12px 48px rgba(26,46,56,.15);
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --gutter: 5%; }
     html { scroll-behavior: smooth; }
     body { font-family: 'Inter', sans-serif; color: var(--dark); background: var(--white); line-height: 1.6; overflow-x: hidden; }
 
@@ -114,13 +115,6 @@
       width: 420px; max-width: 100%; aspect-ratio: 1; border-radius: 50%; object-fit: cover;
       border: 5px solid rgba(255,255,255,.12); box-shadow: 0 0 0 12px rgba(43,168,177,.15), var(--shadow-lg);
     }
-    .hero-photo-placeholder {
-      width: 420px; max-width: 100%; aspect-ratio: 1; border-radius: 50%;
-      background: rgba(43,168,177,.2); border: 5px solid rgba(255,255,255,.12);
-      box-shadow: 0 0 0 12px rgba(43,168,177,.15), var(--shadow-lg);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      color: rgba(255,255,255,.78); font-size: .85rem; gap: .5rem; text-align: center; padding: 2rem;
-    }
     .hero-stats {
       grid-column: 1 / -1; display: flex; gap: 3rem; padding-top: 2rem;
       border-top: 1px solid rgba(255,255,255,.1);
@@ -132,7 +126,7 @@
     .stat-label { font-size: .85rem; color: rgba(255,255,255,.78); margin-top: .15rem; }
 
     /* ── SECTION BASE ─────────────────────────────────────── */
-    section { padding: 6rem 5%; }
+    section { padding: 6rem var(--gutter); }
     .section-inner { max-width: 1200px; margin: 0 auto; }
     .section-tag {
       display: inline-flex; align-items: center; gap: .4rem;
@@ -150,11 +144,6 @@
     .about-grid { display: grid; grid-template-columns: 1fr 1.55fr; gap: 5rem; align-items: start; margin-top: 3rem; }
     .about-img-wrap { position: relative; }
     .about-img { width: 100%; border-radius: var(--radius); box-shadow: var(--shadow-lg); display: block; aspect-ratio: 4/5; object-fit: cover; }
-    .about-img-placeholder {
-      width: 100%; aspect-ratio: 4/5; border-radius: var(--radius);
-      background: var(--teal-light); display: flex; flex-direction: column;
-      align-items: center; justify-content: center; color: var(--muted); font-size: .85rem; gap: .5rem;
-    }
     .about-img-badge {
       position: absolute; bottom: -1.5rem; right: -1.5rem;
       background: var(--white); border: 1px solid var(--border);
@@ -234,7 +223,7 @@
     .speaking-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
 
     /* ── PHOTO GALLERY ────────────────────────────────────── */
-    .photo-gallery { margin: 3rem -5%; overflow: hidden; }
+    .photo-gallery { margin: 3rem calc(var(--gutter) * -1); overflow: hidden; }
     .gallery-track {
       display: flex; gap: 1rem;
       animation: gallery-scroll 30s linear infinite;
@@ -282,7 +271,7 @@
 
     /* ── TESTIMONIALS ─────────────────────────────────────── */
     #testimonials { background: var(--bg); }
-    .testimonials-carousel { margin: 3rem -5%; overflow: hidden; }
+    .testimonials-carousel { margin: 3rem calc(var(--gutter) * -1); overflow: hidden; }
     .testimonials-track {
       display: flex; gap: 1.5rem;
       animation: testimonials-scroll 50s linear infinite;
@@ -612,7 +601,8 @@
       .hub-collab { grid-template-columns: 1fr; gap: 1.5rem; padding: 1.75rem; }
     }
     @media (max-width: 600px) {
-      section { padding: 3.5rem 4%; }
+      :root { --gutter: 4%; }
+      section { padding: 3.5rem var(--gutter); }
       .hero-stats { flex-direction: column; gap: 1rem; align-items: center; }
       .hero-logo-statement img { height: 100px; }
       .services-grid { grid-template-columns: 1fr; }
@@ -787,12 +777,7 @@
       </div>
     </div>
     <div class="hero-photo-wrap">
-      <img src="assets/danny.jpg" alt="Danny Bartlett speaking at a conference" class="hero-photo"
-           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-      <div class="hero-photo-placeholder" style="display:none;">
-        <svg width="48" height="48" fill="none" viewBox="0 0 24 24" stroke="rgba(255,255,255,0.35)"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-        <span>Save your photo as<br><strong>assets/danny.jpg</strong></span>
-      </div>
+      <img src="assets/danny.jpg" alt="Danny Bartlett, smiling, beside a window and a leafy plant" class="hero-photo" />
     </div>
     <div class="hero-stats animate">
       <div class="hero-stats-logo">
