@@ -1804,15 +1804,17 @@
   (function renderEducation() {
     const wrap = document.getElementById('eduSections');
     if (!wrap) return;
+    // Titles keep their emoji in the array above; they are left out where they sit on the page
+    const plain = s => String(s).replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '').replace(/\s+/g, ' ').trim();
     const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
     wrap.innerHTML = EDU_SERIES.map(series => {
       const cards = series.shorts.length
         ? '<div class="videos-grid">' + series.shorts.map(v => `
-            <button type="button" class="short-card" data-id="${esc(v.id)}" aria-label="Play: ${esc(v.title)}">
-              <img class="short-thumb" loading="lazy" src="https://i.ytimg.com/vi/${esc(v.id)}/maxresdefault.jpg" alt="${esc(v.title)}" />
+            <button type="button" class="short-card" data-id="${esc(v.id)}" aria-label="Play: ${esc(plain(v.title))}">
+              <img class="short-thumb" loading="lazy" src="https://i.ytimg.com/vi/${esc(v.id)}/oardefault.jpg" alt="${esc(plain(v.title))}" />
               <span class="short-overlay">
                 <span class="short-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-                <span class="short-title">${esc(v.title)}</span>
+                <span class="short-title">${esc(plain(v.title))}</span>
               </span>
             </button>`).join('') + '</div>'
         : '<div class="videos-empty"><strong>Coming soon</strong>New videos in this series will appear here automatically.</div>';
@@ -1825,6 +1827,15 @@
         ${cards}
       </div>`;
     }).join('');
+
+    // Shorts have an upright frame (oardefault). Where YouTube has none it answers with a tiny
+    // grey stand-in or an error, so step down to the wide frame, then the small one.
+    wrap.querySelectorAll('.short-thumb').forEach(img => {
+      const steps = ['maxresdefault', 'hqdefault'];
+      const next = () => { const s = steps.shift(); if (s) img.src = img.src.replace(/[^/]+\.jpg$/, s + '.jpg'); };
+      img.addEventListener('error', next);
+      img.addEventListener('load', () => { if (img.naturalWidth <= 120) next(); });
+    });
 
     wrap.querySelectorAll('.short-card').forEach(card => {
       const play = () => {
