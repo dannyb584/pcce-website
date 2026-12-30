@@ -238,6 +238,7 @@
     .short-play svg { width: 18px; height: 18px; margin-left: 2px; fill: currentColor; }
     @media (hover: hover) { .short-card:hover .short-play { background: var(--action); color: var(--white); } }
     .short-card.spotlit .short-frame { outline: 4px solid var(--tc, var(--action)); outline-offset: 2px; }
+    .short-card.is-playing { cursor: default; }
     .short-card.is-playing iframe { width: 100%; height: 100%; border: 0; display: block; }
     .videos-grid:not(.show-all) > .extra, .show-all-btn.narrow-only { display: none; }
     .show-all-btn { display: inline-flex; align-items: center; gap: .625rem; margin-top: 1rem; min-height: 44px; background: none; border: 0; font: 600 var(--t2)/1.3 'Inter', sans-serif; color: var(--action); cursor: pointer; }
@@ -247,12 +248,11 @@
     .elsewhere { display: flex; align-items: center; justify-content: space-between; gap: 2rem 4rem; flex-wrap: wrap; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 2px solid var(--ink); }
     .elsewhere h3 { font-size: var(--t5); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
     .elsewhere .actions { margin-top: .5rem; }
-    .tiktok-embeds { display: flex; gap: 1.25rem; flex-wrap: wrap; }
-    .tt-poster { width: 160px; height: 170px; border: 0; border-radius: var(--r-m); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; padding: .75rem; background: var(--ink); color: var(--white); font: 600 var(--t1)/1.35 'Inter', sans-serif; text-align: center; }
-    .tt-poster .tt-play { display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--r-full); background: var(--white); color: var(--ink); }
-    .tt-poster .tt-play svg { width: 24px; height: 24px; margin-left: 3px; fill: currentColor; }
-    .tt-poster small { display: block; font-size: inherit; font-weight: 400; color: var(--on-dark); }
-    .tt-frame { width: 325px; max-width: 100%; height: 740px; border: 0; border-radius: var(--r-m); background: #000; }
+    .tt-links { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; list-style: none; flex: 0 1 36rem; }
+    .tt-link { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 72px; padding: .75rem 1.25rem; border: 1px solid var(--field); border-radius: var(--r-m); color: var(--ink); font-weight: 600; text-decoration: none; }
+    .tt-link small { display: block; font-size: var(--t1); font-weight: 400; color: var(--mid); }
+    .tt-link .arrow { flex: none; width: 1.125em; height: 1.125em; fill: none; stroke: var(--action); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .tt-link:hover { border-color: var(--action); color: var(--action); }
 
     /* ── ABOUT ────────────────────────────────────────────── */
     .about-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 2.5rem 4rem; align-items: start; }
@@ -322,6 +322,7 @@
     .form-group { display: grid; gap: .375rem; }
     .form-group label { font-size: var(--t1); font-weight: 600; }
     .form-group :is(input, select, textarea) { width: 100%; min-height: 48px; padding: .625rem .875rem; border: 1px solid var(--field); border-radius: var(--r-s); font: 400 var(--t2)/1.5 'Inter', sans-serif; color: var(--ink); background: var(--white); }
+    .form-group select { appearance: none; padding-right: 2.75rem; background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2317727A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E") right .875rem center / 1.125rem no-repeat; cursor: pointer; }
     .form-group ::placeholder { color: #56717c; opacity: 1; }
     .form-group [aria-invalid="true"] { border: 2px solid var(--error); }
     .field-error { font-size: var(--t1); font-weight: 600; color: var(--error); }
@@ -336,6 +337,9 @@
     @keyframes swap-in { from { opacity: 0; transform: translateY(9px); filter: blur(6px); } }
     @keyframes swap-out { to { opacity: 0; transform: translateY(-9px); filter: blur(6px); } }
     .form-submit { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
+    #form-failure p { padding: .875rem 1rem; border: 1px solid var(--error); border-left-width: 4px; border-radius: var(--r-s); background: var(--white); color: var(--error); font-weight: 600; }
+    #form-failure a { color: inherit; }
+    #form-failure:empty { display: none; }
     .btn[aria-disabled="true"] { cursor: default; }
 
     /* ── FOOTER ───────────────────────────────────────────── */
@@ -412,6 +416,19 @@
       .btn { width: 100%; }
       .footer-inner { grid-template-columns: 1fr; }
     }
+    /* A phone held sideways: whole face, and the button inside the first screen */
+    @media (max-height: 31em) and (orientation: landscape) {
+      :root { --nav: 56px; }
+      .nav-logo img { height: 44px; }
+      #hero { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); min-height: calc(100svh - var(--nav)); }
+      .hero-photo { order: 0; aspect-ratio: auto; }
+      .hero-photo img { object-position: 50% 15%; }
+      .hero-text { padding: 1rem 1.5rem 1rem var(--gutter); }
+      .hero-text h1 { font-size: var(--t6); }
+      .hero-role { font-size: var(--t3); margin-top: .5rem; max-width: none; }
+      .hero-line { font-size: var(--t2); line-height: 1.5; margin: .5rem 0 1rem; max-width: none; }
+      .hero-text .btn { width: auto; }
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
       .link-more .arrow { transform: none !important; }
@@ -421,6 +438,7 @@
       .hamburger span { background: CanvasText; }
       .nav-links a[aria-current] { text-decoration: underline; }
       .short-play { border: 1px solid; }
+      .form-group select { appearance: auto; background-image: none; }
     }
     @media print { .quote.is-waiting { opacity: 1; } .hero-photo.is-masked { clip-path: none; } }
   </style>
@@ -432,7 +450,7 @@
 <nav aria-label="Main">
   <div class="nav-inner">
     <a class="nav-logo" href="#hero">
-      <img src="assets/logo-420.webp" width="420" height="230" alt="PCCE – Primary Care Clinical Excellence" loading="lazy" decoding="async" />
+      <img src="assets/logo-420.webp" width="420" height="230" alt="PCCE – Primary Care Clinical Excellence" />
     </a>
     <ul class="nav-links">
       <li><a href="#services">Services</a></li>
@@ -645,7 +663,10 @@
     </div>
     <div class="edu-channel-intro">
       <img src="assets/smv-logo-168.webp" width="168" height="168" alt="" loading="lazy" decoding="async" />
-      <p><strong>Science Made Visual</strong> is Danny's YouTube channel — bite-sized, animation-led explainers that turn complex medicines and clinical topics into clear, memorable visuals for clinicians, students, and curious patients alike. Below are the educational series hosted here, growing as new videos are released.</p>
+      <div>
+        <p><strong>Science Made Visual</strong> is Danny's YouTube channel — bite-sized, animation-led explainers that turn complex medicines and clinical topics into clear, memorable visuals for clinicians, students, and curious patients alike. Below are the educational series hosted here, growing as new videos are released.</p>
+        <a class="link-more" href="https://www.youtube.com/@ScienceMadeVisual" target="_blank" rel="noopener"><svg class="brand" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14C4.5 20.45 12 20.45 12 20.45s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg><span>Subscribe on YouTube</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+      </div>
     </div>
     </div>
 
@@ -656,14 +677,13 @@
       <div>
         <h3>Also on TikTok</h3>
         <div class="actions">
-          <a class="link-more" href="https://www.youtube.com/@ScienceMadeVisual" target="_blank" rel="noopener"><svg class="brand" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14C4.5 20.45 12 20.45 12 20.45s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg><span>Subscribe on YouTube</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
           <a class="link-more" href="https://www.tiktok.com/@sciencemadevisual" target="_blank" rel="noopener"><svg class="brand" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.6c.27 0 .53.04.78.12V9.66a5.7 5.7 0 0 0-.78-.05 5.7 5.7 0 1 0 5.7 5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.28 4.28 0 0 1-3.26-1.48z"/></svg><span>Follow on TikTok</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
         </div>
       </div>
-      <div class="tiktok-embeds">
-        <button type="button" class="tt-poster" data-tt="7667895849128594711" aria-label="Play this Short on TikTok"><span class="tt-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span>Science Made Visual<small>Tap to play on TikTok</small></span></button>
-        <button type="button" class="tt-poster" data-tt="7667898325093387542" aria-label="Play this Short on TikTok"><span class="tt-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span>Science Made Visual<small>Tap to play on TikTok</small></span></button>
-      </div>
+      <ul class="tt-links">
+        <li><a class="tt-link" href="https://www.tiktok.com/@sciencemadevisual/video/7667895849128594711" target="_blank" rel="noopener"><span>Science Made Visual<small>Video 1 on TikTok</small></span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></li>
+        <li><a class="tt-link" href="https://www.tiktok.com/@sciencemadevisual/video/7667898325093387542" target="_blank" rel="noopener"><span>Science Made Visual<small>Video 2 on TikTok</small></span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -897,6 +917,7 @@
             <button type="submit" class="btn"><span class="swap" id="sendLabel"><span>Send message</span></span></button>
             <p id="form-success" role="status"></p>
           </div>
+          <div id="form-failure" role="alert"></div>
         </form>
     </div>
   </div>
@@ -1026,7 +1047,8 @@
     if (wrong.length) { wrong[0].focus(); return; }
     btn.setAttribute('aria-disabled', 'true'); // not `disabled`: that would drop keyboard focus
     const note = document.getElementById('form-success');
-    note.textContent = '';
+    const failure = document.getElementById('form-failure');
+    note.textContent = ''; failure.replaceChildren();
     setSendLabel('Sending…');
     let sent = false;
 
@@ -1047,7 +1069,7 @@
           this.reset();
         } else { throw new Error(json.message || 'Form error'); }
       } catch {
-        alert('There was a problem sending your message. Please email danny@pcce.co.uk directly.');
+        failure.innerHTML = '<p>There was a problem sending your message. Please email <a href="mailto:danny@pcce.co.uk">danny@pcce.co.uk</a> directly.</p>';
       }
     } else {
       // Fallback: open mail client until Web3Forms is configured
@@ -1106,6 +1128,9 @@
     grid.parentElement.querySelector('.show-all-btn')?.setAttribute('aria-expanded', open);
   };
 
+  // The upright still is `oardefault` for every Short but this one, which has none
+  const THUMBS = { 'Qw4OejeOuIk': 'oar1' };
+
   (function renderEducation() {
     const wrap = document.getElementById('eduSections');
     if (!wrap) return;
@@ -1118,7 +1143,7 @@
         ? '<div class="videos-grid">' + series.shorts.map((v, i) => `
             <button type="button" class="short-card${i >= 6 ? ' extra' : i >= 4 ? ' extra-narrow' : ''}" data-id="${esc(v.id)}" aria-label="Play: ${esc(plain(v.title))}">
               <span class="short-frame">
-                <img class="short-thumb" loading="lazy" decoding="async" width="360" height="640" src="https://i.ytimg.com/vi/${esc(v.id)}/oardefault.jpg" alt="" />
+                <img class="short-thumb" loading="lazy" decoding="async" width="360" height="640" src="https://i.ytimg.com/vi/${esc(v.id)}/${THUMBS[v.id] || 'oardefault'}.jpg" alt="" />
                 <span class="short-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
               </span>
               <span>${esc(plain(v.title))}</span>
@@ -1136,33 +1161,35 @@
       </div>`;
     }).join('');
 
+    let stopPlaying = () => {};
     wrap.addEventListener('click', e => {
       const b = e.target.closest('.show-all-btn'); if (!b) return;
       const grid = b.previousElementSibling, firstNew = [...grid.children].find(c => !c.offsetParent);
-      setShowAll(grid, !grid.classList.contains('show-all')); firstNew?.focus();
+      const open = !grid.classList.contains('show-all');
+      setShowAll(grid, open); firstNew?.focus();
+      if (!open && !grid.querySelector('.is-playing')?.offsetParent) stopPlaying(); // never leave a hidden video playing
     });
 
     document.querySelectorAll('.short-thumb, .preview-shorts img').forEach(img => {
       const steps = ['maxresdefault', 'hqdefault'];
-      const next = () => { const s = steps.shift(); if (s) img.src = img.src.replace(/[^/]+\.jpg$/, s + '.jpg'); };
+      const next = () => { const s = steps.shift(); if (s) img.src = img.src.replace(/[^/]+\.jpg$/, s + '.jpg'); else img.remove(); };
       img.addEventListener('error', next);
       img.addEventListener('load', () => { if (img.naturalWidth <= 120) next(); });
     });
 
-    wrap.querySelectorAll('.short-card').forEach(card => {
-      const play = () => {
-        const id = card.dataset.id;
-        // The player cannot live inside a button, so the button gives way to a plain box
-        const box = document.createElement('div');
-        box.className = 'short-card is-playing'; box.dataset.id = id;
-        box.innerHTML = `<span class="short-frame"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></span>`;
-        card.replaceWith(box);
-        box.querySelector('iframe').focus();
-      };
-      card.addEventListener('click', play);
+    // One video at a time: starting one puts the last one's still picture back (see stopPlaying)
+    wrap.addEventListener('click', e => {
+      const card = e.target.closest('button.short-card'); if (!card) return;
+      stopPlaying();
+      // The player cannot live inside a button, so the button gives way to a plain box with the same title
+      const id = card.dataset.id, title = card.lastElementChild.textContent, box = document.createElement('div');
+      box.className = card.className + ' is-playing'; box.dataset.id = id;
+      box.innerHTML = `<span class="short-frame"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="YouTube video player: ${esc(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></span><span>${esc(title)}</span>`;
+      card.replaceWith(box);
+      stopPlaying = () => { box.replaceWith(card); stopPlaying = () => {}; };
+      box.querySelector('iframe').focus();
     });
   })();
-
 
   // ── Topic picture buttons: one per Short that has a picture; click jumps to it ──
   (function topicTiles() {
@@ -1200,14 +1227,6 @@
       });
     });
   })();
-
-  // ── TikTok: load the player only when someone taps a poster ──
-  document.querySelectorAll('.tt-poster').forEach(btn => btn.addEventListener('click', () => {
-    const f = document.createElement('iframe');
-    f.className = 'tt-frame'; f.title = 'TikTok video player'; f.allow = 'autoplay; encrypted-media; fullscreen';
-    f.src = `https://www.tiktok.com/embed/v2/${btn.dataset.tt}`;
-    btn.replaceWith(f);
-  }));
 
 </script>
 </body>
