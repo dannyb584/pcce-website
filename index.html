@@ -117,7 +117,7 @@
     /* ── NAV ──────────────────────────────────────────────── */
     nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--white); border-bottom: 1px solid var(--line); padding: 0 var(--gutter); }
     .nav-inner { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 0 1.5rem; min-height: calc(var(--nav) - 1px); }
-    .nav-logo { flex: 0 1 auto; min-width: 0; }
+    .nav-logo { flex: none; }
     .nav-logo img { width: auto; height: 56px; }
     .nav-links { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0 1.625rem; min-width: 0; list-style: none; }
     .nav-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--mid); font-weight: 500; text-decoration: none; transition: color .2s; }
@@ -409,10 +409,9 @@
     /* ── RESPONSIVE ───────────────────────────────────────── */
     @media (max-width: 68em) {
       .nav-links { display: none; }
-      .hamburger { display: flex; order: -1; }
-      /* If larger text leaves no room for both, Book a meeting drops to a second, unseen line and the menu button stays */
-      .nav-end { flex: 1 1 0; min-width: 48px; flex-flow: row-reverse wrap; gap: 1rem .75rem; height: 52px; padding: 4px 10px 4px 4px; margin-right: -10px; overflow: clip; }
-      .hamburger { margin-right: -10px; }
+      .hamburger { display: flex; }
+      .nav-end { flex: none; }
+      nav.no-room .nav-book { display: none; } /* set by script when both do not fit; the same button stands under the name */
     }
     @media (max-width: 62.5em) {
       section { padding-block: 5rem; }
@@ -424,7 +423,7 @@
       .talks { column-gap: 2.5rem; }
       .proof dl > div { flex: 1 1 13rem; }
       .about-grid { gap: 3rem; }
-      .about-glance dl { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
+      .about-glance dl { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(9rem, 34%)), 1fr)); }
       .pub-book { column-gap: 3rem; }
       .contact-grid { gap: 2.5rem 3rem; }
       .videos-grid { --cols: 4; }
@@ -497,7 +496,6 @@
       .btn { width: 100%; }
       .footer-inner { grid-template-columns: minmax(0, 1fr); }
     }
-    @media (max-width: 23em) { .about-glance dl { grid-template-columns: minmax(0, 1fr); } }
     /* Text so large that a line holds only a few words: hyphenate long ones properly and stop floating the cover */
     @media (max-width: 15em) {
       body { hyphens: auto; }
@@ -1092,6 +1090,17 @@
       seen.unobserve(e.target); reveal(e.target);
     }), { threshold: .05 });
     document.querySelectorAll('.voices .quote').forEach(q => { q.classList.add('is-waiting'); seen.observe(q); });
+  })();
+
+  // ── Header: if Book a meeting and the menu button do not both fit, the menu button stays ──
+  (() => {
+    const nav = document.querySelector('nav'), inner = nav.querySelector('.nav-inner'), logo = nav.querySelector('.nav-logo'), end = nav.querySelector('.nav-end');
+    const fit = () => { nav.classList.remove('no-room'); nav.classList.toggle('no-room', logo.offsetWidth + end.offsetWidth + 12 > inner.clientWidth); };
+    new ResizeObserver(fit).observe(inner);
+    new ResizeObserver(fit).observe(logo);
+    nav.querySelectorAll('.nav-links a').forEach(a => new ResizeObserver(fit).observe(a));
+    new ResizeObserver(fit).observe(document.querySelector('.hero-name')); // changes with the text size
+    document.fonts?.ready.then(fit);
   })();
 
   // ── Active nav link on scroll ──────────────────────────────
