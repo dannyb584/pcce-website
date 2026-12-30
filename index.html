@@ -34,8 +34,7 @@
       --mid:         #3d5a66;
       --line:        #b4cfd8;
       --field:       #6d8a95;
-      --sky:         #D4ECF3;
-      --sky-2:       #E6F4F8;
+      --sky:         #E6F4F8;
       --white:       #ffffff;
       --error:       #A32A2A; /* form errors only */
       --on-dark:     rgba(255,255,255,.8);
@@ -52,7 +51,7 @@
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; scroll-padding-top: 48px; -webkit-text-size-adjust: 100%; }
-    body { font-family: 'Inter', sans-serif; font-size: var(--t2); color: var(--ink); background: var(--sky-2); line-height: 1.6; }
+    body { font-family: 'Inter', sans-serif; font-size: var(--t2); color: var(--ink); background: var(--white); line-height: 1.6; }
     img, svg { display: block; }
     a { color: var(--action); }
     :focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
@@ -62,13 +61,22 @@
     .icon { display: inline-block; width: 1.25em; height: 1.25em; vertical-align: -.25em; margin-right: .35em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
     /* ── SECTION BASE ─────────────────────────────────────── */
+    /* Space follows the subject: sections that belong together sit close, a new subject gets room */
     section { padding: 4rem var(--gutter); }
+    #services { padding-top: 2.25rem; padding-bottom: 5.5rem; }
+    #speaking { padding-block: 5.5rem; }
+    #hub { padding-top: 5rem; padding-bottom: 1.5rem; }
+    #education { padding-top: 1.5rem; padding-bottom: 5rem; }
+    #about { padding-top: 5.5rem; padding-bottom: 2rem; }
+    #testimonials { padding-top: 2rem; padding-bottom: 5.5rem; }
+    #publications { padding-block: 3.5rem; }
+    :is(#education, #publications) .section-title { font-size: var(--t5); letter-spacing: -.02em; }
     .section-inner { max-width: 1200px; margin: 0 auto; }
     .section-title { font-size: var(--t6); font-weight: 700; line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; }
     .section-subtitle { font-size: var(--t3); color: var(--mid); max-width: 62ch; margin-top: 1rem; }
     .label { font-size: var(--t1); font-weight: 600; color: var(--mid); }
-    #services, #education, #testimonials { background: var(--sky); }
-    #hub, #about, #contact { background: var(--sky-2); }
+    /* White for what he does and who he is, pale blue for the teaching and the form, dark for the talks and the papers */
+    #hero, #hub, #education, #contact { background: var(--sky); }
     #speaking, #publications, footer, .about-glance { background: var(--ink); color: var(--white); --ring: var(--teal-pale); }
     :is(#speaking, #publications) .section-subtitle { color: var(--on-dark); }
     :is(#speaking, #publications) .label { color: var(--green-pale); }
@@ -156,7 +164,6 @@
     .offer h3 { font-size: var(--t5); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
     .offer-line { color: var(--mid); margin: .5rem 0; max-width: 34ch; }
     .offer-list details { border-bottom: 1px solid var(--line); }
-    #services .offer-list details { border-color: #93bccb; }
     .offer-list details:first-child > summary { padding-top: 0; min-height: 44px; }
     .offer-list details:last-child { border-bottom: 0; }
     .offer-list summary { font-size: var(--t3); font-weight: 600; line-height: 1.35; }
@@ -183,20 +190,10 @@
     .speaking-cta p { font-size: var(--t3); margin-bottom: 1.25rem; max-width: 52ch; }
 
     /* ── EDUCATION HUB ────────────────────────────────────── */
-    .hub-why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-top: 3rem; }
-    .hub-why > div { display: flex; flex-direction: column; align-items: flex-start; }
+    .hub-why { margin-top: 2.5rem; }
+    .hub-why > div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr) 13rem; gap: .5rem 4rem; align-items: baseline; padding: 1rem 0; border-top: 1px solid var(--line); }
     .hub-why h3 { font-size: var(--t4); font-weight: 600; line-height: 1.3; letter-spacing: -.01em; }
-    .hub-why p { color: var(--mid); margin: .5rem 0 1rem; }
-    .hub-preview { display: block; width: 100%; margin-top: auto; text-decoration: none; }
-    .hub-preview .link-more { margin-top: .5rem; }
-    .hub-preview:is(:hover, :focus-visible) .link-more > span::after { transform: scaleX(1); transform-origin: left; }
-    .hub-preview:is(:hover, :focus-visible) .link-more .arrow { transform: translateX(5px); }
-    .preview-box { display: grid; height: 210px; border-radius: var(--r-m); overflow: hidden; background: var(--ink); }
-    .preview-shorts { grid-template-columns: repeat(3, 1fr); gap: 4px; }
-    .preview-shorts img { width: 100%; height: 210px; object-fit: cover; }
-    .preview-book { grid-template-columns: auto 1fr; align-items: center; gap: 1.25rem; padding: 1.25rem; }
-    .preview-book img { width: auto; height: 170px; border-radius: 0; }
-    .preview-book > span { color: var(--on-dark); font-size: var(--t1); margin: 0; }
+    .hub-why p { color: var(--mid); }
     .hub-direct { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 1.5rem 4rem; align-items: end; margin-top: 3rem; padding-top: 2rem; border-top: 2px solid var(--ink); }
     .hub-direct p { max-width: 66ch; }
     .hub-direct p + p { color: var(--mid); margin-top: .75rem; }
@@ -220,10 +217,10 @@
     .edu-channel-intro strong { color: var(--ink); font-weight: 600; }
     .edu-sub { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 2px solid var(--ink); }
     .edu-sub-head { display: flex; align-items: baseline; gap: .25rem 1rem; flex-wrap: wrap; }
-    .edu-sub-head h3 { font-size: var(--t5); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
+    .edu-sub-head h3 { font-size: var(--t4); font-weight: 700; line-height: 1.25; letter-spacing: -.01em; }
     .edu-sub-blurb { color: var(--mid); max-width: 72ch; margin: .5rem 0 1.25rem; }
-    .edu-sub.is-short { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 1rem 4rem; }
-    .edu-sub.is-short .videos-grid { --cols: 4; }
+    .edu-sub.is-short { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 4rem; }
+    .edu-sub.is-short .videos-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 166px; }
     .topic-tiles { display: flex; gap: .5rem 1.25rem; overflow-x: auto; padding: .375rem .375rem .75rem; margin: 0 -.375rem .75rem; scroll-snap-type: x proximity; list-style: none; }
     .topic-tiles li { flex: 1 0 104px; max-width: 132px; scroll-snap-align: start; }
     .topic-tile { width: 100%; display: flex; flex-direction: column; align-items: center; gap: .5rem; background: none; border: 0; border-radius: var(--r-m); cursor: pointer; font: 600 var(--t1)/1.25 'Inter', sans-serif; color: var(--ink); text-align: center; }
@@ -240,13 +237,17 @@
     .short-card.spotlit .short-frame { outline: 4px solid var(--tc, var(--action)); outline-offset: 2px; }
     .short-card.is-playing { cursor: default; }
     .short-card.is-playing iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .more-on-youtube { display: flex; flex-direction: column; justify-content: flex-end; gap: .75rem; aspect-ratio: 9 / 16; max-height: 100%; padding: 1.25rem; border: 1px solid var(--field); border-radius: var(--r-m); color: var(--action); font-weight: 600; text-decoration: none; }
+    .more-on-youtube:hover { border-color: var(--action); }
+    .more-on-youtube .arrow { width: 1.5em; height: 1.5em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .videos-grid:not(.show-all) > .more-on-youtube, .more-on-youtube[hidden] { display: none; }
     .videos-grid:not(.show-all) > .extra, .show-all-btn.narrow-only { display: none; }
     .show-all-btn { display: inline-flex; align-items: center; gap: .625rem; margin-top: 1rem; min-height: 44px; background: none; border: 0; font: 600 var(--t2)/1.3 'Inter', sans-serif; color: var(--action); cursor: pointer; }
     .show-all-btn:hover { text-decoration: underline; text-underline-offset: 4px; }
     .videos-empty { color: var(--mid); }
     .videos-empty strong { color: var(--ink); display: block; }
     .elsewhere { display: flex; align-items: center; justify-content: space-between; gap: 2rem 4rem; flex-wrap: wrap; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 2px solid var(--ink); }
-    .elsewhere h3 { font-size: var(--t5); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
+    .elsewhere h3 { font-size: var(--t4); font-weight: 700; line-height: 1.25; letter-spacing: -.01em; }
     .elsewhere .actions { margin-top: .5rem; }
     .tt-links { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; list-style: none; flex: 0 1 36rem; }
     .tt-link { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 72px; padding: .75rem 1.25rem; border: 1px solid var(--field); border-radius: var(--r-m); color: var(--ink); font-weight: 600; text-decoration: none; }
@@ -276,7 +277,7 @@
 
     /* ── TESTIMONIALS ─────────────────────────────────────── */
     .voices { margin-top: 2.5rem; }
-    .voice { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 1rem 4rem; padding: 2rem 0; border-top: 1px solid #93bccb; }
+    .voice { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 1rem 4rem; padding: 2rem 0; border-top: 1px solid var(--line); }
     .voice .quote { font-size: var(--t4); line-height: 1.5; letter-spacing: -.01em; }
     .voice figcaption { order: -1; line-height: 1.45; }
     .voice figcaption strong { display: block; font-weight: 600; font-size: var(--t3); }
@@ -302,6 +303,8 @@
     .pub-meta { font-size: var(--t1); color: var(--on-dark); }
     .pub-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4rem; }
     .pub { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 1.5rem; align-items: start; padding: 1.25rem 0 .75rem; border-top: 1px solid var(--line-dark); }
+    .pub:first-child { grid-column: 1 / -1; grid-template-columns: 300px minmax(0, 1fr); gap: 2.5rem; align-items: center; padding-bottom: 1.25rem; }
+    .pub:first-child h3 { font-size: var(--t4); }
     .pub-more { display: flex; flex-wrap: wrap; align-items: center; gap: 0 2rem; }
     .pub-more summary { gap: .625rem; min-height: 44px; padding: 0; font-weight: 600; }
     .pub-more details[open] { flex-basis: 100%; }
@@ -365,13 +368,22 @@
       .videos-grid { --cols: 4; }
       .videos-grid:not(.show-all) > .extra-narrow { display: none; }
       .show-all-btn.narrow-only { display: inline-flex; }
-      .hub-why { grid-template-columns: 1fr 1fr; }
+      .edu-sub.is-short { column-gap: 2rem; }
+      .edu-sub.is-short .videos-grid { grid-auto-columns: 136px; }
+      .hub-why > div { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 2.5rem; }
+      .hub-why .link-more { grid-column: 2; }
     }
     @media (max-width: 47.5em) {
       .about-glance dl { grid-template-columns: 1fr; }
       :root { --gutter: 20px; --nav: 64px; }
       html { scroll-padding-top: 40px; }
-      section { padding: 2.75rem var(--gutter); }
+      section, #publications { padding: 2.5rem var(--gutter); }
+      #services { padding-top: 1.25rem; padding-bottom: 3rem; }
+      #speaking { padding-block: 3.25rem; }
+      #hub { padding-top: 3.25rem; padding-bottom: 1rem; }
+      #education { padding-top: 1rem; padding-bottom: 3rem; }
+      #about { padding-top: 3.25rem; padding-bottom: 1rem; }
+      #testimonials { padding-top: 1.5rem; padding-bottom: 3rem; }
       .nav-logo img { height: 48px; margin-left: -4px; }
       #hero { grid-template-columns: 1fr; min-height: 0; }
       .hero-photo { order: -1; aspect-ratio: 5 / 4; }
@@ -386,22 +398,26 @@
       .proof dd { grid-column: 1; grid-row: 1; }
       .proof dt { grid-column: 2; grid-row: 1; }
       .offers, .talks, .voices, .hub-why, .hub-direct, .hub-quote { margin-top: 2rem; }
-      .offer, .talks, .hub-why, .hub-direct, .about-grid, .voice, .contact-grid, .form-row { grid-template-columns: 1fr; }
+      .offer, .talks, .hub-direct, .about-grid, .voice, .contact-grid, .form-row { grid-template-columns: 1fr; }
       .offer { padding: 1.5rem 0; gap: 1rem; }
       .offer-list details:first-child > summary { padding-top: .75rem; }
       .offer-line { max-width: none; }
-      .hub-why { gap: 2rem; }
+      .hub-why > div { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+      .hub-why .link-more { grid-column: 1; }
       .hub-quote .quote { font-size: var(--t4); line-height: 1.45; }
       /* Shorts and stage photographs become swipe rails inside the margins, all of them present */
       .videos-grid, .stage { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--gutter); margin-inline: calc(var(--gutter) * -1); padding: 6px var(--gutter) .75rem; }
+      .videos-grid > .more-on-youtube { display: none !important; }
       .videos-grid > *, .videos-grid:not(.show-all) > :is(.extra, .extra-narrow) { display: flex; flex: 0 0 148px; scroll-snap-align: start; }
       .videos-grid > .is-playing { flex-basis: 260px; }
       .show-all-btn, .show-all-btn.narrow-only { display: none; }
       .stage figure { flex: 0 0 250px; scroll-snap-align: start; }
       .edu-sub.is-short { grid-template-columns: minmax(0, 1fr); gap: 0; }
+      .edu-sub.is-short .videos-grid { display: flex; }
+      .tt-links { grid-template-columns: 1fr; flex-basis: 100%; }
       .speaking-foot, .edu-head, .pub-list { grid-template-columns: 1fr; }
       .creds { columns: 1; }
-      .preview-book, .pub-thumb { display: none; }
+      .pub-thumb { display: none; }
       .voice { padding: 1.5rem 0; }
       .voice figcaption { order: 0; }
       .voice .quote { font-size: var(--t3); line-height: 1.55; margin-left: .42em; }
@@ -412,7 +428,8 @@
       .pub-book img { float: left; width: 122px; margin: .25rem 1.25rem .75rem 0; }
       .pub-book h3 { font-size: var(--t3); }
       .pub-more { clear: both; }
-      .pub { grid-template-columns: 1fr; gap: 1rem; }
+      .pub, .pub:first-child { grid-template-columns: 1fr; gap: 1rem; padding: 1.25rem 0 .75rem; }
+      .pub:first-child h3 { font-size: var(--t3); }
       .btn { width: 100%; }
       .footer-inner { grid-template-columns: 1fr; }
     }
@@ -528,7 +545,7 @@
           <a class="link-more" href="#speaking"><span>View topics</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
         </div>
         <div class="offer-list">
-          <details><summary>National &amp; regional conference speaking</summary><p>Invited keynote speaker and workshop facilitator at 150+ national, regional and international events — reaching an estimated 20,000+ NHS clinicians. From Best Practice and Clinical Pharmacy Congress to HSJ Medicines Forum and Cardiovascular &amp; Diabetes Professional Care, Danny delivers evidence-led sessions that translate policy into frontline prescribing practice.</p></details>
+          <details open><summary>National &amp; regional conference speaking</summary><p>Invited keynote speaker and workshop facilitator at 150+ national, regional and international events — reaching an estimated 20,000+ NHS clinicians. From Best Practice and Clinical Pharmacy Congress to HSJ Medicines Forum and Cardiovascular &amp; Diabetes Professional Care, Danny delivers evidence-led sessions that translate policy into frontline prescribing practice.</p></details>
         </div>
       </div>
       <div class="offer">
@@ -623,12 +640,12 @@
       <div>
         <h3>Visual &amp; under 3 minutes</h3>
         <p>Animation-led explainers on the <strong>@ScienceMadeVisual</strong> YouTube channel &#8212; complex pharmacology and primary care concepts broken into visuals that actually stick.</p>
-        <a class="hub-preview" href="#education"><span class="preview-box preview-shorts"><img src="https://i.ytimg.com/vi/_06TcN-B6sw/oardefault.jpg" alt="" width="180" height="320" loading="lazy" decoding="async" /><img src="https://i.ytimg.com/vi/EvnCz4aHabw/oardefault.jpg" alt="" width="180" height="320" loading="lazy" decoding="async" /><img src="https://i.ytimg.com/vi/1_SOTHTNIhA/oardefault.jpg" alt="" width="180" height="320" loading="lazy" decoding="async" /></span><span class="link-more"><span>Watch the Shorts</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></a>
+        <a class="link-more" href="#education"><span>Watch the Shorts</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
       </div>
       <div>
         <h3>The reference clinicians reach for</h3>
         <p>Co-author of <em>Medicines Management: A Quick Reference Guide for AHPs in Primary Care</em> (Class Professional, 2026) &#8212; evidence-based, practical, and written for the clinic, not the lecture hall.</p>
-        <a class="hub-preview" href="https://www.classprofessional.co.uk/books-ebooks/recently-published/medicines-management-preparing-for-independent-prescribing" target="_blank" rel="noopener"><span class="preview-box preview-book"><img src="assets/pub-book.webp" width="360" height="511" alt="Medicines Management book cover" loading="lazy" decoding="async" /><span>Class Professional, 2026. A quick reference guide for AHPs in primary care.</span></span><span class="link-more"><span>Order the book</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></a>
+        <a class="link-more" href="https://www.classprofessional.co.uk/books-ebooks/recently-published/medicines-management-preparing-for-independent-prescribing" target="_blank" rel="noopener"><span>Order the book</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
       </div>
       <div>
         <h3>Live, tailored, and evidence-led</h3>
@@ -1122,9 +1139,18 @@
     }
   ];
 
+  // An opened series rarely ends on a full row, so the YouTube link spans the places left over
+  const fillLastRow = grid => {
+    const link = grid.querySelector('.more-on-youtube'); if (!link) return;
+    const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length, left = grid.querySelectorAll('.short-card').length % cols;
+    link.hidden = !left; link.style.gridColumn = left ? `span ${cols - left}` : '';
+  };
+  addEventListener('resize', () => document.querySelectorAll('.videos-grid.show-all').forEach(fillLastRow));
+
   // "Show all" opens and closes the rest of a series, and says which it is
   const setShowAll = (grid, open) => {
     grid.classList.toggle('show-all', open);
+    fillLastRow(grid);
     grid.parentElement.querySelector('.show-all-btn')?.setAttribute('aria-expanded', open);
   };
 
@@ -1147,7 +1173,7 @@
                 <span class="short-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
               </span>
               <span>${esc(plain(v.title))}</span>
-            </button>`).join('') + '</div>' + (series.shorts.length > 4 ? `<button type="button" class="show-all-btn${series.shorts.length > 6 ? '' : ' narrow-only'}" aria-expanded="false">Show all ${series.shorts.length} videos</button>` : '')
+            </button>`).join('') + (series.shorts.length > 6 ? `<a class="more-on-youtube" href="https://www.youtube.com/@ScienceMadeVisual" target="_blank" rel="noopener">Subscribe on YouTube<svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>` : '') + '</div>' + (series.shorts.length > 4 ? `<button type="button" class="show-all-btn${series.shorts.length > 6 ? '' : ' narrow-only'}" aria-expanded="false">Show all ${series.shorts.length} videos</button>` : '')
         : '<div class="videos-empty"><strong>Coming soon</strong>New videos in this series will appear here automatically.</div>';
       return `<div class="edu-sub${series.shorts.length && series.shorts.length < 5 ? ' is-short' : ''}">
         <div class="edu-sub-intro">
@@ -1170,7 +1196,7 @@
       if (!open && !grid.querySelector('.is-playing')?.offsetParent) stopPlaying(); // never leave a hidden video playing
     });
 
-    document.querySelectorAll('.short-thumb, .preview-shorts img').forEach(img => {
+    document.querySelectorAll('.short-thumb').forEach(img => {
       const steps = ['maxresdefault', 'hqdefault'];
       const next = () => { const s = steps.shift(); if (s) img.src = img.src.replace(/[^/]+\.jpg$/, s + '.jpg'); else img.remove(); };
       img.addEventListener('error', next);
