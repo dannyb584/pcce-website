@@ -12,46 +12,49 @@
   <meta property="og:url" content="https://www.pcce.co.uk/" />
   <meta property="og:title" content="PCCE | Primary Care Clinical Excellence – Danny Bartlett" />
   <meta property="og:description" content="Danny Bartlett – pharmacist consulting across all aspects of primary care, national speaker, and Clinical Lead at NHS England. Transforming primary care through education, medicines optimisation, and workforce development." />
-  <meta property="og:image" content="https://www.pcce.co.uk/assets/preview-2026-12.jpg" />
+  <meta property="og:image" content="https://www.pcce.co.uk/assets/preview-2026-12-30.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Danny Bartlett, pharmacist consulting across all aspects of primary care, beside the PCCE logo" />
+  <meta property="og:image:alt" content="Danny Bartlett, pharmacist consulting across all aspects of primary care, with the PCCE logo" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="assets/logo-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400..500&display=swap" rel="stylesheet" />
   <style>
     /* ── TOKENS ───────────────────────────────────────────── */
     :root {
+      --deep:        #0C4A52; /* the logo teal taken down to a ground: opening, videos, contact */
+      --deeper:      #083A41;
       --teal:        #2BA8B1; /* logo teal: large shapes and rules only, never text */
-      --action:      #17727A; /* buttons and links (proposed, needs Danny's yes) */
+      --action:      #17727A; /* buttons and links on light grounds */
       --action-deep: #115A61;
-      --teal-pale:   #6FD3DA; /* links and accents on dark sections */
-      --green:       #7DC242; /* fills with dark text on them, never white */
-      --green-pale:  #A8DB7A; /* labels on dark sections */
-      --ink:         #1a2e38;
+      --teal-pale:   #8FE0E5; /* links and accents on dark grounds */
+      --green:       #8CD14F; /* logo green: the one main action on dark grounds, with dark text */
+      --green-pale:  #B9E593;
+      --ink:         #12262e;
       --mid:         #3d5a66;
-      --line:        #b4cfd8;
+      --line:        #c3d8de;
       --field:       #6d8a95;
-      --sky:         #E6F4F8;
+      --sky:         #E6F4F6;
       --white:       #ffffff;
       --error:       #A32A2A; /* form errors only */
-      --on-dark:     rgba(255,255,255,.8);
-      --line-dark:   rgba(255,255,255,.18);
-      /* seven type steps */
-      --t1: .875rem; --t2: 1rem; --t3: 1.125rem; --t4: 1.375rem; --t5: 1.75rem;
-      --t6: clamp(1.875rem, 1.5rem + 1.7vw, 2.625rem);
-      --t7: clamp(2.75rem, 1.7rem + 4.4vw, 5rem);
-      /* three radii */
-      --r-s: 6px; --r-m: 12px; --r-full: 999px;
+      --on-dark:     rgba(255,255,255,.84);
+      --line-dark:   rgba(255,255,255,.22);
+      /* two voices: Source Serif for what is said, Inter for everything that works */
+      --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      --sans: 'Inter', system-ui, sans-serif;
+      --t1: .875rem; --t2: 1rem; --t3: 1.125rem; --t4: 1.375rem; --t5: clamp(1.5rem, 1.3rem + .8vw, 2rem);
+      --t6: clamp(2.125rem, 1.6rem + 2.3vw, 3.5rem);
+      --t7: clamp(2.375rem, 1.35rem + 3.6vw, 4.5rem);
+      --r-s: 6px; --r-m: 14px; --r-full: 999px;
       --gutter: 5%;
-      --nav: 72px;
+      --nav: 76px;
       --ring: var(--action);
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 48px; -webkit-text-size-adjust: 100%; }
-    body { font-family: 'Inter', sans-serif; font-size: var(--t2); color: var(--ink); background: var(--white); line-height: 1.6; overflow-wrap: break-word; }
+    html { scroll-behavior: smooth; scroll-padding-top: 64px; -webkit-text-size-adjust: 100%; }
+    body { font-family: var(--sans); font-size: var(--t2); color: var(--ink); background: var(--white); line-height: 1.6; overflow-wrap: break-word; }
     img, svg { display: block; }
     a { color: var(--action); }
     :focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
@@ -61,41 +64,34 @@
     .icon { display: inline-block; width: 1.25em; height: 1.25em; vertical-align: -.25em; margin-right: .35em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
     /* ── SECTION BASE ─────────────────────────────────────── */
-    /* Space follows the subject: sections that belong together sit close, a new subject gets room */
-    section { padding: 4rem var(--gutter); }
-    #services { padding-top: 2.25rem; padding-bottom: 5.5rem; }
-    #speaking { padding-block: 5.5rem; }
-    #hub { padding-top: 5rem; padding-bottom: 2.5rem; }
-    #education { padding-top: 1.5rem; padding-bottom: 5rem; }
-    #about { padding-top: 5.5rem; padding-bottom: 2rem; }
-    #testimonials { padding-top: 2rem; padding-bottom: 5.5rem; }
-    #publications { padding-block: 3.5rem; }
-    :is(#education, #publications) .section-title { font-size: min(var(--t5), 14vw); letter-spacing: -.02em; }
-    .section-inner { max-width: 1200px; margin: 0 auto; }
-    .section-title { font-size: min(var(--t6), 15vw); font-weight: 700; line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; }
-    .section-subtitle { font-size: var(--t3); color: var(--mid); max-width: 62ch; margin-top: 1rem; }
+    section { padding: 6.5rem var(--gutter); }
+    .section-inner { max-width: 1240px; margin: 0 auto; }
+    .section-title { font-family: var(--serif); font-size: min(var(--t6), 13vw); font-weight: 500; line-height: 1.08; letter-spacing: -.022em; text-wrap: balance; }
+    .section-subtitle { font-size: var(--t3); color: var(--mid); max-width: 60ch; margin-top: 1.125rem; text-wrap: pretty; }
     .label { font-size: var(--t1); font-weight: 600; color: var(--mid); }
-    /* White for what he does and who he is, pale blue for the teaching and the form, dark for the talks and the papers */
-    #hero, #hub, #education, #contact { background: var(--sky); }
-    #speaking, #publications, footer, .about-glance { background: var(--ink); color: var(--white); --ring: var(--teal-pale); }
-    :is(#speaking, #publications) .section-subtitle { color: var(--on-dark); }
-    :is(#speaking, #publications) .label { color: var(--green-pale); }
+    #testimonials, #publications, #contact { background: var(--sky); }
+    #hero, .proof, #education, .offer-advise { background: var(--deep); }
+    #speaking, footer { background: var(--ink); }
+    #hero, .proof, #education, .offer-advise, #speaking, footer { color: var(--white); --ring: var(--teal-pale); }
+    :is(#speaking, #education) .section-subtitle { color: var(--on-dark); }
+    :is(#speaking, #education) .label { color: var(--green-pale); }
 
     /* ── BUTTONS AND LINKS ────────────────────────────────── */
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .625rem 1.75rem;
+      display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: .75rem 1.875rem;
       border: 1px solid transparent; /* drawn by forced-colours modes */ border-radius: var(--r-full); background: var(--action); color: var(--white);
-      font: 600 var(--t2)/1.3 'Inter', sans-serif; text-align: center; text-decoration: none; cursor: pointer; transition: background-color .2s;
+      font: 600 var(--t2)/1.3 var(--sans); text-align: center; text-decoration: none; cursor: pointer; transition: background-color .2s, transform .16s cubic-bezier(.2, .7, .3, 1);
     }
+    .btn:active { transform: scale(.97); }
     .btn:hover { background: var(--action-deep); }
     .btn-on-dark { background: var(--green); color: var(--ink); }
-    .btn-on-dark:hover { background: #93D25C; }
+    .btn-on-dark:hover { background: #A5E06D; }
     .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.75rem; }
     .actions > *, .hero-text { min-width: 0; max-width: 100%; }
 
     /* Text links that lead somewhere: the underline draws in the reading direction, the arrow nudges 5px */
     .link-more { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--action); font-weight: 600; text-decoration: none; }
-    :is(#speaking, #publications) .link-more { color: var(--teal-pale); }
+    :is(#hero, #speaking, #education, .offer-advise) .link-more { color: var(--teal-pale); }
     .link-more > span { position: relative; }
     .link-more > span::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: currentColor;
       transform: scaleX(0); transform-origin: right; transition: transform .28s cubic-bezier(.5, 0, .2, 1); }
@@ -110,23 +106,26 @@
     }
 
     /* Disclosures */
+    :is(#speaking, .offer-advise) summary::after, #education .show-all-btn::after { color: var(--teal-pale) !important; }
     details > summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 56px; padding: .75rem 0; cursor: pointer; list-style: none; }
     details > summary::-webkit-details-marker { display: none; }
     details > summary::after, .show-all-btn::after { content: ""; flex: none; width: 14px; height: 14px; color: var(--action);
       background: linear-gradient(currentColor, currentColor) center / 14px 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 14px no-repeat; }
     details[open] > summary::after, .show-all-btn[aria-expanded="true"]::after { background: linear-gradient(currentColor, currentColor) center / 14px 2px no-repeat; }
-    @media (hover: hover) { details > summary:hover { color: var(--action); } }
+    @media (hover: hover) { details > summary:hover { color: var(--action); } :is(#speaking, .offer-advise) details > summary:hover { color: var(--teal-pale); } }
 
     /* ── NAV ──────────────────────────────────────────────── */
     nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--white); border-bottom: 1px solid var(--line); padding: 0 var(--gutter); }
-    .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 0 1.5rem; min-height: calc(var(--nav) - 1px); }
+    .nav-inner { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 0 1.5rem; min-height: calc(var(--nav) - 1px); }
     .nav-logo { flex: none; }
     .nav-logo img { width: auto; height: 56px; }
-    .nav-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0 1.75rem; min-width: 0; list-style: none; }
+    .nav-links { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0 1.625rem; min-width: 0; list-style: none; }
     .nav-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--mid); font-weight: 500; text-decoration: none; transition: color .2s; }
     .nav-links a:hover, .nav-links a[aria-current] { color: var(--action); }
-    .nav-links .nav-cta { padding: 0 1.25rem; border: 1.5px solid var(--action); border-radius: var(--r-full); color: var(--action); font-weight: 600; transition: background-color .2s, color .2s; }
-    .nav-links .nav-cta:hover { background: var(--action); color: var(--white); }
+    .nav-book { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.25rem; border: 1px solid transparent; border-radius: var(--r-full); background: var(--action); color: var(--white); font-weight: 600; white-space: nowrap; text-decoration: none; transition: background-color .2s, transform .16s cubic-bezier(.2, .7, .3, 1); }
+    .nav-book:hover { background: var(--action-deep); }
+    .nav-book:active { transform: scale(.97); }
+    .nav-end { display: flex; align-items: center; gap: .75rem; }
     .hamburger { display: none; flex-direction: column; align-items: center; justify-content: center; gap: 5px; width: 44px; height: 44px; margin-right: -10px; cursor: pointer; background: none; border: 0; }
     .hamburger span { display: block; width: 24px; height: 2px; background: var(--mid); }
     .hamburger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
@@ -139,67 +138,95 @@
     .nav-mobile a[href="#contact"] { color: var(--action); font-weight: 600; }
 
     /* ── HERO ─────────────────────────────────────────────── */
-    #hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: var(--nav); padding: 0; min-height: min(calc(100vh - var(--nav)), 760px); min-height: min(calc(100svh - var(--nav)), 760px); }
-    .hero-text { align-self: center; padding: 3rem 3rem 3rem max(5vw, calc((100vw - 1200px) / 2)); }
-    .hero-text h1 { font-size: min(var(--t7), 25vw); /* the longer name always fits one line */ overflow-wrap: normal; font-weight: 700; line-height: 1; letter-spacing: -.04em; }
-    .hero-role { font-size: var(--t4); font-weight: 600; line-height: 1.35; margin-top: 1.5rem; max-width: 24ch; }
-    .hero-line { font-size: var(--t3); color: var(--mid); margin: 1rem 0 2rem; max-width: 44ch; }
+    #hero { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); margin-top: var(--nav); padding: 0; min-height: min(calc(100vh - var(--nav) - 118px), 780px); min-height: min(calc(100svh - var(--nav) - 118px), 780px); }
+    .hero-text { align-self: center; padding: 3rem 4rem 3rem max(5vw, calc((100vw - 1240px) / 2)); }
+    .hero-text h1 { overflow-wrap: normal; }
+    .hero-name { display: block; font-size: var(--t4); font-weight: 600; line-height: 1.3; color: var(--green-pale); margin-bottom: 1.125rem; }
+    .hero-role { display: block; font-family: var(--serif); font-size: min(var(--t7), 14vw); font-weight: 500; line-height: 1.04; letter-spacing: -.028em; text-wrap: balance; }
+    .hero-line { font-size: var(--t3); color: var(--on-dark); margin: 1.625rem 0 2.25rem; max-width: 48ch; text-wrap: pretty; }
     .hero-photo { position: relative; overflow: hidden; }
     .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
     /* One authored moment: the photograph is uncovered once, then everything is still.
        The class is added by script, so without it the picture is simply there. */
-    .hero-photo.is-masked { clip-path: inset(0 100% 0 0); }
-    .hero-photo.is-shown { animation: photo-wipe .8s cubic-bezier(.7, 0, .15, 1) both; }
-    .hero-photo.is-shown img { animation: photo-settle 1.1s cubic-bezier(.3, 0, .15, 1) both; }
-    @keyframes photo-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-    @keyframes photo-settle { from { transform: scale(1.15) translateX(-5%); } }
+    .hero-photo.is-masked { clip-path: inset(0 0 0 100%); }
+    .hero-photo.is-shown { animation: photo-wipe .9s cubic-bezier(.7, 0, .15, 1) both; }
+    .hero-photo.is-shown img { animation: photo-settle 1.2s cubic-bezier(.3, 0, .15, 1) both; }
+    @keyframes photo-wipe { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+    @keyframes photo-settle { from { transform: scale(1.12) translateX(4%); } }
 
     /* ── PROOF FIGURES ────────────────────────────────────── */
-    .proof { background: var(--white); padding: 2.25rem var(--gutter); }
-    .proof dl { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
-    .proof dl > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
-    .proof dt { color: var(--mid); }
-    .proof dd { font-size: var(--t5); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .proof { background: var(--deeper); padding: 1.5rem var(--gutter); }
+    .proof dl { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 1rem 2rem; }
+    .proof dl > div { display: flex; flex-direction: row-reverse; align-items: center; justify-content: flex-end; gap: 1rem; min-height: 70px; }
+    .proof dt { color: var(--on-dark); max-width: 9.5rem; line-height: 1.35; }
+    .proof dd { font-family: var(--serif); font-size: clamp(2.25rem, 1.4rem + 2vw, 3.25rem); font-weight: 500; line-height: 1; letter-spacing: -.03em; }
 
     /* ── SERVICES ─────────────────────────────────────────── */
-    .offer { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 1.5rem 4rem; padding: 1.625rem 0; border-top: 2px solid var(--ink); }
-    .offers { margin-top: 3rem; }
-    .offers > .offer:last-child { padding-bottom: 0; }
-    .offer h3 { font-size: var(--t5); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
-    .offer-line { color: var(--mid); margin: .5rem 0; max-width: 34ch; }
-    .offer-list details { border-bottom: 1px solid var(--line); }
-    .offer-list details:first-child > summary { padding-top: 0; min-height: 44px; }
-    .offer-list details:last-child { border-bottom: 0; }
+    .offers { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4rem 3rem; margin-top: 3.5rem; }
+    .offer h3 { font-family: var(--serif); font-size: min(clamp(2rem, 1.5rem + 1.6vw, 2.75rem), 13vw); font-weight: 500; line-height: 1.1; letter-spacing: -.02em; }
+    .offer-speak { grid-column: span 7; }
+    .offer-teach { grid-column: span 5; }
+    .offer-pic { height: clamp(260px, 29vw, 420px); overflow: hidden; border-radius: var(--r-m); background: var(--line); }
+    .offer > figure { margin-bottom: 1.5rem; }
+    .offer-pic img { width: 100%; height: 100%; object-fit: cover; }
+    .offer-speak .offer-pic img { object-position: 45% 42%; }
+    .offer-teach .offer-pic img { object-position: 72% 40%; }
+    .offer-line { color: var(--mid); font-size: var(--t3); margin: .625rem 0 .75rem; max-width: 42ch; }
+    .offer-list { margin-top: .5rem; }
+    .offer-list details { border-top: 1px solid var(--line); }
     .offer-list summary { font-size: var(--t3); font-weight: 600; line-height: 1.35; }
-    .offer-list details p, .offer-list details ul { color: var(--mid); max-width: 66ch; padding-bottom: 1.25rem; }
+    .offer-list details :is(p, ul) { color: var(--mid); max-width: 66ch; padding-bottom: 1.25rem; }
     .offer-list details ul { padding-left: 1.125rem; }
+    .offer-advise { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 2rem 4.5rem; padding: 3.5rem; border-radius: var(--r-m); }
+    .offer-advise .offer-line, .offer-advise .offer-list details :is(p, ul) { color: var(--on-dark); }
+    .offer-advise .offer-list { margin-top: 0; }
+    .offer-advise .offer-list details { border-color: var(--line-dark); }
+    .offer-advise .offer-list details:first-child { border-top: 0; }
+    .offer-advise .offer-list details:first-child > summary { padding-top: .25rem; }
 
     /* ── SPEAKING ─────────────────────────────────────────── */
-    .talks { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4rem; margin-top: 2.5rem; }
+    #speaking { padding-top: 0; padding-inline: 0; }
+    #speaking > .section-inner { padding-inline: var(--gutter); max-width: none; }
+    #speaking > .section-inner > * { max-width: 1240px; margin-inline: auto; }
+    .stage-lead { position: relative; overflow: clip; height: clamp(480px, 50vw, 760px); view-timeline: --stage; }
+    .stage-lead img { position: absolute; left: 0; width: 100%; top: -5%; height: 110%; object-fit: cover; object-position: 50% 30%; }
+    /* The one moving layer on the page: the photograph drifts by a tenth of its height as it passes */
+    @media (prefers-reduced-motion: no-preference) and (min-width: 47.51em) {
+      @supports (animation-timeline: view()) { .stage-lead img { animation: stage-drift linear both; animation-timeline: --stage; } }
+    }
+    @keyframes stage-drift { from { transform: translateY(-4.5%); } to { transform: translateY(4.5%); } }
+    .stage-lead::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(18 38 46) 0%, rgb(18 38 46 / .95) 14%, rgb(18 38 46 / .82) 28%, rgb(18 38 46 / .55) 42%, rgb(18 38 46 / .24) 56%, rgb(18 38 46 / .06) 68%, rgb(18 38 46 / 0) 78%); }
+    .stage-words { position: absolute; z-index: 1; left: var(--gutter); right: var(--gutter); bottom: 2.25rem; }
+    .stage-words > div { max-width: 1240px; margin: 0 auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem 4rem; }
+    .stage-words .section-title { font-size: min(clamp(2.5rem, 1.6rem + 3.6vw, 5rem), 14vw); }
+    .stage-words .section-subtitle { max-width: 54ch; }
+    .stage-words figcaption { flex: none; font-size: var(--t1); color: var(--on-dark); line-height: 1.45; }
+    .talks { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4.5rem; margin-top: 2.5rem; align-items: start; }
     .talk { border-top: 1px solid var(--line-dark); }
-    .talk > summary { padding: 1rem 0; }
-    .talk > summary::after, #publications summary::after { color: var(--teal-pale); }
-    .talk .label { display: block; }
-    .talk strong { display: block; font-size: var(--t3); font-weight: 600; line-height: 1.35; }
-    @media (hover: hover) { :is(#speaking, #publications) details > summary:hover { color: var(--teal-pale); } }
-    .talk p { color: var(--on-dark); padding: 0 2rem 1.25rem 0; }
-    .stage { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-top: 1.5rem; }
-    .stage:focus-visible { outline-offset: -3px; }
-    .stage img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-s); }
-    .stage figcaption { font-size: var(--t1); color: var(--on-dark); margin-top: .5rem; line-height: 1.45; }
-    .speaking-foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem 4rem; margin-top: 2.5rem; }
-    .venues ul { list-style: none; color: var(--on-dark); margin-top: .25rem; }
+    .talk > summary { padding: 1.5rem 0; align-items: flex-start; }
+    .talk > summary::after { margin-top: 1.875rem; }
+    .talk .label { display: block; margin-bottom: .375rem; }
+    .talk strong { display: block; font-family: var(--serif); font-size: var(--t5); font-weight: 500; line-height: 1.22; letter-spacing: -.012em; text-wrap: pretty; }
+    .talk p { color: var(--on-dark); padding: 0 2.5rem 1.75rem 0; max-width: 60ch; }
+    .venues { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 2.5rem 5rem; align-items: center; margin-top: 4.5rem; }
+    .venues ul { list-style: none; margin-top: .75rem; font-family: var(--serif); font-size: clamp(1.5rem, 1.05rem + 1.9vw, 2.5rem); line-height: 1.32; letter-spacing: -.015em; }
     .venues li { display: inline; }
-    .venues li:not(:last-child)::after { content: ", "; }
-    .speaking-cta p { font-size: var(--t3); margin-bottom: 1.25rem; max-width: 52ch; }
+    .venues li:not(:last-child)::after { content: ", "; color: var(--teal-pale); }
+    .venues img { width: 100%; height: auto; aspect-ratio: 5 / 6; object-fit: cover; object-position: 50% 40%; border-radius: var(--r-m); }
+    figcaption.under, .venues figcaption { font-size: var(--t1); line-height: 1.45; margin-top: .625rem; }
+    .venues figcaption { color: var(--on-dark); }
+    figcaption.under { color: var(--mid); }
+    .speaking-cta { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.5rem 4rem; margin-top: 3.5rem; padding-top: 2.5rem; border-top: 1px solid var(--line-dark); }
+    .speaking-cta p { font-family: var(--serif); font-size: var(--t5); line-height: 1.3; letter-spacing: -.012em; max-width: 34ch; }
 
     /* ── EDUCATION HUB ────────────────────────────────────── */
-    .hub-why { margin-top: 2.5rem; }
-    .hub-why > div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr) 13rem; gap: .5rem 4rem; align-items: baseline; padding: 1rem 0; border-top: 1px solid var(--line); }
-    .hub-why h3 { font-size: var(--t4); font-weight: 600; line-height: 1.3; letter-spacing: -.01em; text-wrap: balance; }
-    .hub-why p { color: var(--mid); }
-    .hub-direct { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 1.5rem 4rem; align-items: end; margin-top: 3rem; padding-top: 2rem; border-top: 2px solid var(--ink); }
-    .hub-direct p { max-width: 66ch; }
+    .hub-why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 3rem; margin-top: 3.25rem; }
+    .hub-why > div { display: flex; flex-direction: column; align-items: flex-start; padding-top: 1.25rem; border-top: 3px solid var(--teal); }
+    .hub-why h3 { font-family: var(--serif); font-size: var(--t5); font-weight: 500; line-height: 1.2; letter-spacing: -.015em; text-wrap: balance; }
+    .hub-why p { color: var(--mid); margin: .75rem 0 .75rem; }
+    .hub-why .link-more { margin-top: auto; }
+    .hub-direct { display: grid; grid-template-columns: minmax(0, 7fr) auto; gap: 1.5rem 5rem; align-items: center; margin-top: 4rem; }
+    .hub-direct p { max-width: 68ch; }
     .hub-direct p + p { color: var(--mid); margin-top: .75rem; }
     .hub-direct .btn { padding-left: .5rem; gap: .75rem; }
     .hub-direct small { display: block; font-size: var(--t1); color: var(--mid); margin-top: .5rem; }
@@ -207,10 +234,10 @@
     .teams-badge svg { width: 22px; height: 22px; }
 
     /* Quotes: upright, opening mark hung so every line starts on one edge */
-    .quote { font-weight: 400; text-indent: -.42em; }
+    .quote { font-family: var(--serif); font-weight: 400; text-indent: -.42em; }
     @supports (hanging-punctuation: first) { .quote { text-indent: 0; hanging-punctuation: first; } }
-    .hub-quote { margin-top: 3.5rem; }
-    .hub-quote .quote { font-size: var(--t5); line-height: 1.35; letter-spacing: -.015em; max-width: 34em; }
+    .hub-quote { margin-top: 4rem; }
+    .hub-quote .quote { font-size: var(--t5); line-height: 1.32; letter-spacing: -.012em; max-width: 36em; }
     .hub-quote figcaption { color: var(--mid); margin-top: 1rem; }
 
     /* ── VIDEOS ───────────────────────────────────────────── */
@@ -218,76 +245,77 @@
     .edu-channel-intro { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1.25rem; padding-top: .375rem; }
     .edu-channel-intro > div { flex: 1 1 11rem; min-width: 0; }
     .edu-channel-intro img { width: 56px; height: 56px; border-radius: var(--r-full); flex: none; }
-    .edu-channel-intro p { color: var(--mid); }
-    .edu-channel-intro strong { color: var(--ink); font-weight: 600; }
-    .edu-sub { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 2px solid var(--ink); }
+    .edu-channel-intro p { color: var(--on-dark); }
+    .edu-channel-intro strong { color: var(--white); font-weight: 600; }
+    .edu-sub { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line-dark); }
     .edu-sub-head { display: flex; align-items: baseline; gap: .25rem 1rem; flex-wrap: wrap; }
-    .edu-sub-head h3 { font-size: var(--t4); font-weight: 700; line-height: 1.25; letter-spacing: -.01em; }
-    .edu-sub-blurb { color: var(--mid); max-width: 72ch; margin: .5rem 0 1.25rem; }
+    .edu-sub-head h3 { font-family: var(--serif); font-size: var(--t5); font-weight: 500; line-height: 1.25; letter-spacing: -.01em; }
+    .edu-sub-blurb { color: var(--on-dark); max-width: 72ch; margin: .5rem 0 1.25rem; }
     .edu-sub.is-short { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 4rem; }
     .edu-sub.is-short .videos-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 10.375rem; }
-    .topic-tiles { display: flex; gap: .5rem 1.25rem; overflow-x: auto; padding: .375rem .375rem .75rem; margin: 0 -.375rem .75rem; scroll-snap-type: x proximity; list-style: none; }
-    .topic-tiles li { flex: 1 0 104px; max-width: 132px; scroll-snap-align: start; }
-    .topic-tile { width: 100%; display: flex; flex-direction: column; align-items: center; gap: .5rem; background: none; border: 0; border-radius: var(--r-m); cursor: pointer; font: 600 var(--t1)/1.25 'Inter', sans-serif; color: var(--ink); text-align: center; }
-    .topic-tile img { width: 72px; height: 72px; border-radius: var(--r-full); object-fit: cover; }
-    @media (hover: hover) { .topic-tile:hover { color: var(--action); } }
     .videos-grid { --cols: 6; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 1.5rem 1.25rem; }
-    .short-card.spotlit { scroll-margin: 80px; }
     /* The stills carry their own lettering, so every one gets the same frame: one ratio, one corner, one dark title plate */
-    .short-card { display: flex; flex-direction: column; width: 100%; background: var(--ink); border: 0; border-radius: var(--r-m); overflow: hidden; cursor: pointer; text-align: left; font: 600 var(--t1)/1.4 'Inter', sans-serif; color: var(--white); }
+    .short-card { display: flex; flex-direction: column; width: 100%; background: var(--deeper); border: 0; border-radius: var(--r-m); overflow: hidden; cursor: pointer; text-align: left; font: 600 var(--t1)/1.4 var(--sans); color: var(--white); }
     .short-card > span:last-child { padding: .75rem .875rem .875rem; }
     .short-frame { position: relative; width: 100%; flex: none; aspect-ratio: 9 / 16; overflow: hidden; background: var(--ink); }
     .short-thumb { width: 100%; height: 100%; object-fit: cover; }
+    .short-thumb { transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+    @media (hover: hover) { .short-card:hover .short-thumb { transform: scale(1.04); } }
     .short-play { box-shadow: 0 0 0 1px rgba(28, 46, 54, .35); position: absolute; left: .625rem; bottom: .625rem; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-full); background: var(--white); color: var(--ink); transition: background-color .2s, color .2s; }
     .short-play svg { width: 18px; height: 18px; margin-left: 2px; fill: currentColor; }
     @media (hover: hover) { .short-card:hover .short-play { background: var(--action); color: var(--white); } }
-    .short-card.spotlit { outline: 4px solid var(--tc, var(--action)); outline-offset: 2px; }
     .short-card.is-playing { cursor: default; }
     .short-card.is-playing iframe { width: 100%; height: 100%; border: 0; display: block; }
-    .more-on-youtube { display: flex; flex-direction: column; justify-content: flex-end; gap: .75rem; min-width: 0; min-height: 8rem; padding: 1.25rem; border: 1px solid var(--field); border-radius: var(--r-m); color: var(--action); font-weight: 600; text-decoration: none; }
-    .more-on-youtube:hover { border-color: var(--action); }
+    .more-on-youtube { display: flex; flex-direction: column; justify-content: flex-end; gap: .75rem; min-width: 0; min-height: 8rem; padding: 1.25rem; border: 1px solid var(--line-dark); border-radius: var(--r-m); color: var(--teal-pale); font-weight: 600; text-decoration: none; }
+    .more-on-youtube:hover { border-color: var(--teal-pale); }
     .more-on-youtube .arrow { width: 1.5em; height: 1.5em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
     .videos-grid:not(.show-all) > .more-on-youtube, .more-on-youtube[hidden] { display: none; }
     .videos-grid:not(.show-all) > .extra, .show-all-btn.narrow-only { display: none; }
-    .show-all-btn { display: inline-flex; align-items: center; gap: .625rem; margin-top: 1rem; min-height: 44px; background: none; border: 0; font: 600 var(--t2)/1.3 'Inter', sans-serif; color: var(--action); cursor: pointer; }
+    .show-all-btn { display: inline-flex; align-items: center; gap: .625rem; margin-top: 1rem; min-height: 44px; background: none; border: 0; font: 600 var(--t2)/1.3 var(--sans); color: var(--teal-pale); cursor: pointer; }
     .show-all-btn:hover { text-decoration: underline; text-underline-offset: 4px; }
-    .videos-empty { color: var(--mid); }
+    .videos-empty { color: var(--on-dark); }
     .videos-empty strong { color: var(--ink); display: block; }
-    .elsewhere { display: flex; align-items: center; justify-content: space-between; gap: 2rem 4rem; flex-wrap: wrap; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 2px solid var(--ink); }
-    .elsewhere h3 { font-size: var(--t4); font-weight: 700; line-height: 1.25; letter-spacing: -.01em; }
+    .elsewhere { display: flex; align-items: center; justify-content: space-between; gap: 2rem 4rem; flex-wrap: wrap; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line-dark); }
+    .elsewhere h3 { font-family: var(--serif); font-size: var(--t5); font-weight: 500; line-height: 1.25; letter-spacing: -.01em; }
     .elsewhere .actions { margin-top: .5rem; }
 
     /* ── ABOUT ────────────────────────────────────────────── */
-    .about-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 2.5rem 4rem; align-items: start; }
-    .about-content > p { color: var(--mid); margin-top: 1rem; max-width: 68ch; }
+    .about-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem 5.5rem; align-items: start; }
+    /* The photograph was supplied in a round frame, so it stands in an arch that uses all of it */
+    .about-photo { position: relative; max-width: 440px; }
+    .about-photo img { width: 100%; height: auto; border-radius: 999px 999px var(--r-m) var(--r-m); }
+    .about-photo::before { content: ""; position: absolute; inset: 1.25rem -1.25rem -1.25rem 1.25rem; border-radius: 999px 999px var(--r-m) var(--r-m); background: var(--green); z-index: -1; }
+    #about { position: relative; isolation: isolate; }
+    .about-content > p { color: var(--mid); font-size: var(--t3); margin-top: 1.25rem; max-width: 66ch; text-wrap: pretty; }
     .about-content > p strong { color: var(--ink); font-weight: 600; }
     .about-content > p a { font-weight: 600; text-underline-offset: 3px; }
+    .about-glance { grid-column: 1 / -1; }
+    .about-glance h3 { font-size: var(--t3); font-weight: 600; }
+    .about-glance dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 2.5rem; margin-top: 1rem; }
+    .about-glance dl > div { padding-top: 1rem; border-top: 3px solid var(--teal); }
+    .about-glance dt { font-family: var(--serif); font-size: var(--t5); font-weight: 500; line-height: 1.2; letter-spacing: -.015em; }
+    .about-glance dd { color: var(--mid); margin-top: .375rem; }
     .role-list { list-style: none; }
     .role-list li { padding: .75rem 0; border-top: 1px solid var(--line); color: var(--mid); }
     .role-list strong { color: var(--ink); font-weight: 600; }
-    .about-content .actions { margin-top: 1.5rem; }
-    .about-glance { border-radius: var(--r-m); padding: 1.75rem; }
-    .about-glance h3 { font-size: var(--t4); font-weight: 600; }
-    .about-glance dl { margin-top: .75rem; }
-    .about-glance dl > div { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: baseline; padding: .75rem 0; border-top: 1px solid var(--line-dark); }
-    .about-glance dt { flex: 0 0 4.5rem; font-size: var(--t3); font-weight: 700; color: var(--teal-pale); }
-    .about-glance dd { flex: 1 1 7rem; min-width: 0; color: var(--on-dark); }
-    .roles { margin-top: 1.25rem; border-block: 1px solid var(--line); }
-    .roles > summary { font-weight: 600; }
+    .about-content .actions { margin-top: 1.75rem; }
+    .roles { margin-top: 1.75rem; border-block: 1px solid var(--line); }
+    .roles > summary { font-size: var(--t3); font-weight: 600; }
     .creds { columns: 2; column-gap: 2rem; list-style: none; padding: .75rem 0 1.25rem; border-top: 1px solid var(--line); color: var(--mid); }
     .creds li { padding: .1875rem 0; break-inside: avoid; }
 
     /* ── TESTIMONIALS ─────────────────────────────────────── */
-    .voices { margin-top: 2.5rem; }
-    .voice { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 1rem 4rem; padding: 2rem 0; border-top: 1px solid var(--line); }
-    .voice .quote { font-size: var(--t4); line-height: 1.5; letter-spacing: -.01em; }
-    .voice figcaption { order: -1; line-height: 1.45; }
-    .voice figcaption strong { display: block; font-weight: 600; font-size: var(--t3); }
+    .voices { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem 4.5rem; margin-top: 3rem; }
+    .voice:first-child { grid-column: 1 / -1; }
+    .voice .quote { font-size: 1.3125rem; line-height: 1.5; letter-spacing: -.006em; }
+    .voices .voice:first-child .quote { font-size: clamp(1.4375rem, 1.05rem + 1.75vw, 2.375rem); line-height: 1.34; letter-spacing: -.016em; }
+    .voice figcaption { margin-top: 1.25rem; padding-left: 1rem; border-left: 3px solid var(--teal); line-height: 1.45; }
+    .voice figcaption strong { display: block; font-weight: 600; }
     .voice figcaption span { color: var(--mid); }
-    .more-voices { border-top: 2px solid var(--ink); }
+    .more-voices { margin-top: 3.5rem; border-block: 1px solid var(--line); }
     .more-voices > summary { font-size: var(--t3); font-weight: 600; }
-    .more-voices .voice { padding: 1.5rem 0; }
-    .more-voices .voice .quote { font-size: var(--t3); }
+    .more-voices .voice { padding: 1.25rem 0 2.25rem; max-width: 60rem; }
+    .more-voices .voice .quote { font-size: var(--t4); }
     /* Lines rise from behind an edge, once, as each quote comes into view */
     .quote.is-waiting { opacity: 0; }
     .quote-line { display: block; overflow: hidden; text-indent: 0; white-space: nowrap; padding: 0 .25em .18em .5em; margin: 0 -.25em -.18em -.5em; }
@@ -298,35 +326,37 @@
     .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
     /* ── PUBLICATIONS ─────────────────────────────────────── */
-    .pub-book { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 2.5rem; align-items: center; margin-top: 2rem; padding-bottom: 2rem; }
-    .pub-book img { width: 100%; height: auto; }
-    .pub h3, .pub-book h3 { font-size: var(--t3); font-weight: 600; line-height: 1.35; margin: .25rem 0; text-wrap: balance; }
-    .pub-book h3 { font-size: var(--t4); }
-    .pub-meta { font-size: var(--t1); color: var(--on-dark); }
-    .pub-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4rem; }
-    .pub { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 1.5rem; align-items: start; padding: 1.25rem 0 .75rem; border-top: 1px solid var(--line-dark); }
-    .pub:first-child { grid-column: 1 / -1; grid-template-columns: 300px minmax(0, 1fr); gap: 2.5rem; align-items: center; padding-bottom: 1.25rem; }
-    .pub:first-child h3 { font-size: var(--t4); }
-    .pub-more { display: flex; flex-wrap: wrap; align-items: center; gap: 0 2rem; }
+    .pub-book { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem 5.5rem; align-items: center; margin-top: 3rem; }
+    .pub-cover { display: grid; place-items: center; padding: 2.75rem; border-radius: var(--r-m); background: var(--deep); }
+    .pub-cover img { width: min(230px, 100%); height: auto; border-radius: 2px 5px 5px 2px; box-shadow: 0 1px 2px rgb(3 26 30 / .5), 0 18px 40px -8px rgb(3 26 30 / .65); transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+    @media (hover: hover) { .pub-book:hover .pub-cover img { transform: translateY(-6px) rotate(-1.2deg); } }
+    .pub h3, .pub-book h3 { font-family: var(--serif); font-weight: 500; line-height: 1.2; letter-spacing: -.015em; margin: .5rem 0 .75rem; text-wrap: balance; }
+    .pub-book h3 { font-size: min(clamp(1.75rem, 1.3rem + 1.6vw, 2.625rem), 12vw); }
+    .pub h3 { font-size: 1.5rem; margin: 0 0 .5rem; }
+    .pub-meta { color: var(--mid); }
+    .pub-list { margin-top: 4rem; }
+    .pub { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: .5rem 3rem; align-items: start; padding: 1.75rem 0 1.25rem; border-top: 1px solid var(--line); }
+    .pub > .label { padding-top: .375rem; }
+    .pub-more { display: flex; flex-wrap: wrap; align-items: center; gap: 0 2rem; margin-top: .375rem; }
     .pub-more summary { gap: .625rem; min-height: 44px; padding: 0; font-weight: 600; }
     .pub-more details[open] { flex-basis: 100%; }
-    .pub-more details p { color: var(--on-dark); max-width: 72ch; padding: .25rem 0 .75rem; }
-    .pub-thumb { width: 100%; height: auto; margin-top: .25rem; border-radius: var(--r-s); }
+    .pub-more details p { color: var(--mid); max-width: 72ch; padding: .25rem 0 .75rem; }
 
     /* ── CONTACT ──────────────────────────────────────────── */
-    .contact-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 2.5rem 5rem; align-items: start; }
-    .contact-info > p { color: var(--mid); margin: 1rem 0 1.5rem; }
+    .contact-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem 5.5rem; align-items: start; }
+    .contact-info > p { color: var(--mid); font-size: var(--t3); margin: 1.25rem 0 1.75rem; }
+    .contact-info small { display: block; font-size: var(--t1); color: var(--mid); margin: .625rem 0 2rem; }
     .contact-info dl { margin-bottom: 1.5rem; }
     .contact-info dl > div { display: flex; flex-wrap: wrap; align-items: center; border-top: 1px solid var(--line); }
     .contact-info dd { flex: 1 1 10rem; min-width: 0; }
     .contact-info dt { flex: 0 0 6rem; color: var(--mid); }
     .contact-info dd a { overflow-wrap: anywhere; display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; text-decoration: none; }
     .contact-info dd a:hover { text-decoration: underline; text-underline-offset: 4px; }
-    .contact-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.125rem; }
+    .contact-form { padding: 2.5rem; border-radius: var(--r-m); background: var(--white); display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.125rem; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.125rem; }
     .form-group { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: .375rem; }
     .form-group label { font-size: var(--t1); font-weight: 600; }
-    .form-group :is(input, select, textarea) { width: 100%; min-height: 48px; padding: .625rem .875rem; border: 1px solid var(--field); border-radius: var(--r-s); font: 400 var(--t2)/1.5 'Inter', sans-serif; color: var(--ink); background: var(--white); }
+    .form-group :is(input, select, textarea) { width: 100%; min-height: 48px; padding: .625rem .875rem; border: 1px solid var(--field); border-radius: var(--r-s); font: 400 var(--t2)/1.5 var(--sans); color: var(--ink); background: var(--white); }
     .form-group select { appearance: none; padding-right: 2.75rem; background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2317727A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E") right .875rem center / 1.125rem no-repeat; cursor: pointer; }
     .form-group ::placeholder { color: #56717c; opacity: 1; }
     .form-group [aria-invalid="true"] { border: 2px solid var(--error); }
@@ -349,7 +379,7 @@
 
     /* ── FOOTER ───────────────────────────────────────────── */
     footer { padding: 2.5rem var(--gutter); }
-    .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 1rem 2rem; align-items: center; }
+    .footer-inner { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 1rem 2rem; align-items: center; }
     .footer-links { display: flex; flex-wrap: wrap; gap: 0 1.75rem; list-style: none; }
     .footer-links a, .footer-copy a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; color: var(--on-dark); text-decoration: none; }
     .footer-copy a { color: var(--teal-pale); }
@@ -360,92 +390,107 @@
     .footer-copy { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; font-size: var(--t1); color: var(--on-dark); }
 
     /* ── RESPONSIVE ───────────────────────────────────────── */
-    @media (max-width: 62.5em) {
-      .pub-list, .about-grid { grid-template-columns: minmax(0, 1fr); }
-      .about-glance dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.5rem; }
-      .contact-grid { gap: 2.5rem 3rem; }
+    @media (max-width: 68em) {
       .nav-links { display: none; }
       .hamburger { display: flex; }
-      .stage { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 62.5em) {
+      section { padding-block: 5rem; }
+      .hero-text { padding: 2.5rem 2.5rem 2.5rem 5vw; }
+      .stage-lead { height: 600px; }
+      .stage-words > div { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .offers { gap: 3rem 2rem; }
+      .offer-advise { padding: 2.5rem; gap: 1.5rem 2.5rem; }
+      .talks { column-gap: 2.5rem; }
+      .about-grid { gap: 3rem; }
+      .about-glance dl { grid-template-columns: 1fr 1fr; }
+      .pub-book { column-gap: 3rem; }
+      .contact-grid { gap: 2.5rem 3rem; }
       .videos-grid { --cols: 4; }
       .videos-grid:not(.show-all) > .extra-narrow { display: none; }
       .show-all-btn.narrow-only { display: inline-flex; }
       .edu-sub.is-short { column-gap: 2rem; }
-      .pub:first-child { grid-template-columns: 168px minmax(0, 1fr); gap: 1.5rem; align-items: start; }
       .edu-sub.is-short .videos-grid { grid-auto-columns: 8.5rem; }
-      .hub-why > div { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 2.5rem; }
-      .hub-why .link-more { grid-column: 2; }
     }
     @media (max-width: 47.5em) {
-      .about-glance dl { grid-template-columns: minmax(0, 1fr); }
       :root { --gutter: 20px; --nav: 64px; }
-      html { scroll-padding-top: 40px; }
-      section, #publications { padding: 2.5rem var(--gutter); }
-      #services { padding-top: 1.25rem; padding-bottom: 3rem; }
-      #speaking { padding-block: 3.25rem; }
-      #hub { padding-top: 3.25rem; padding-bottom: 1rem; }
-      #education { padding-top: 1rem; padding-bottom: 3rem; }
-      #about { padding-top: 3.25rem; padding-bottom: 1rem; }
-      #testimonials { padding-top: 1.5rem; padding-bottom: 3rem; }
+      html { scroll-padding-top: 56px; }
+      section { padding: 3.75rem var(--gutter); }
       .nav-logo img { height: 48px; margin-left: -4px; }
+      .nav-book { padding: 0 1rem; font-size: .9375rem; }
       #hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
       .hero-photo { order: -1; aspect-ratio: 5 / 4; }
       .hero-photo img { object-position: 52% 20%; }
-      .hero-text { padding: 1.5rem var(--gutter) 2.25rem; }
-      .hero-role { margin-top: .75rem; max-width: none; }
-      .hero-line { margin: .75rem 0 1.25rem; font-size: var(--t2); }
-      .section-subtitle { font-size: var(--t2); }
-      .proof { padding: 1.5rem var(--gutter); }
-      .proof dl { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
-      .proof dl > div { flex-flow: row wrap; align-items: baseline; justify-content: flex-start; }
-      .proof dd { flex: 0 0 8.25rem; order: -1; }
-      .proof dt { flex: 1 1 8rem; }
-      .offers, .talks, .voices, .hub-why, .hub-direct, .hub-quote { margin-top: 2rem; }
-      .offer, .talks, .hub-direct, .about-grid, .voice, .contact-grid, .form-row { grid-template-columns: minmax(0, 1fr); }
-      .offer { padding: 1.5rem 0; gap: 1rem; }
-      .offer-list details:first-child > summary { padding-top: .75rem; }
-      .offer-line { max-width: none; }
-      .hub-why > div { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
-      .hub-why .link-more { grid-column: 1; }
-      .hub-quote .quote { font-size: var(--t4); line-height: 1.45; }
-      /* Shorts and stage photographs become swipe rails inside the margins, all of them present */
-      .videos-grid, .stage { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--gutter); margin-inline: calc(var(--gutter) * -1); padding: 6px var(--gutter) .75rem; }
+      .hero-text { padding: 1.625rem var(--gutter) 2rem; }
+      .hero-name { font-size: var(--t3); margin-bottom: .5rem; }
+      .hero-line { margin: .875rem 0 1.375rem; font-size: var(--t2); }
+      .section-subtitle { font-size: var(--t2); margin-top: .875rem; }
+      .proof { padding: 1.25rem var(--gutter); }
+      .proof dl { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+      .proof dl > div { min-height: 48px; }
+      .proof dd { flex: 0 0 7.5rem; }
+      .proof dt { max-width: none; }
+      .offers { grid-template-columns: minmax(0, 1fr); gap: 2.75rem; margin-top: 2.25rem; }
+      .offers > .offer { grid-column: 1; }
+      .offer-pic { height: auto; aspect-ratio: 3 / 2; }
+      .offer-line { max-width: none; font-size: var(--t2); }
+      .offer-advise { grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-inline: calc(var(--gutter) * -1); padding: 2.5rem var(--gutter) 1.75rem; border-radius: 0; }
+      #services { padding-bottom: 0; }
+      .talks, .voices, .hub-why, .hub-direct, .about-grid, .contact-grid, .form-row, .pub, .pub-book, .venues, .speaking-cta, .edu-head { grid-template-columns: minmax(0, 1fr); }
+      /* The words come off the photograph on a phone and stand under it */
+      .stage-lead { height: auto; }
+      .stage-lead img { position: static; height: auto; aspect-ratio: 4 / 3; object-position: 60% 50%; }
+      .stage-lead::after { display: none; }
+      .stage-words { position: static; padding: .625rem var(--gutter) 0; }
+      .stage-words > div { flex-direction: column-reverse; align-items: flex-start; gap: 1.5rem; }
+      .talks { margin-top: 1.75rem; }
+      .talk > summary { padding: 1.125rem 0; }
+      .talk p { padding-right: 0; }
+      .venues { margin-top: 2.5rem; }
+      .venues img { aspect-ratio: 4 / 3; }
+      .speaking-cta { gap: 1.25rem; margin-top: 2rem; padding-top: 1.75rem; }
+      .voices { gap: 2.5rem; margin-top: 2rem; }
+      .voice .quote, .more-voices .voice .quote { font-size: 1.1875rem; }
+      .more-voices { margin-top: 2.5rem; }
+      .about-photo { width: 74%; margin: 0 auto; }
+      .about-photo::before { inset: .875rem -.875rem -.875rem .875rem; }
+      .about-content > p { font-size: var(--t2); }
+      .creds { columns: 1; }
+      .hub-why { gap: 2rem; margin-top: 2.25rem; }
+      .hub-direct, .hub-quote { margin-top: 2.75rem; }
+      .pub-book { gap: 1.5rem; margin-top: 2rem; }
+      .pub-cover { padding: 2rem; }
+      .pub-cover img { width: min(170px, 100%); }
+      .pub-list { margin-top: 2.5rem; }
+      .pub { padding: 1.25rem 0 .75rem; }
+      .pub h3 { font-size: var(--t4); }
+      .contact-form { margin-inline: calc(var(--gutter) * -1); padding: 1.75rem var(--gutter); border-radius: 0; }
+      #contact { padding-bottom: 0; }
+      /* Shorts become a swipe rail inside the margins, all of them present */
+      .videos-grid { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--gutter); margin-inline: calc(var(--gutter) * -1); padding: 6px var(--gutter) .75rem; }
       .videos-grid > .more-on-youtube { display: none !important; }
       .videos-grid > *, .videos-grid:not(.show-all) > :is(.extra, .extra-narrow) { display: flex; flex: 0 0 9.25rem; scroll-snap-align: start; }
       .videos-grid > .is-playing { flex-basis: min(16.25rem, 80vw); }
       .videos-grid:has(.is-playing) { align-items: flex-start; }
       .show-all-btn, .show-all-btn.narrow-only { display: none; }
-      .stage figure { flex: 0 0 250px; scroll-snap-align: start; }
       .edu-sub.is-short { grid-template-columns: minmax(0, 1fr); gap: 0; }
       .edu-sub.is-short .videos-grid { display: flex; }
-      .speaking-foot, .edu-head, .pub-list { grid-template-columns: minmax(0, 1fr); }
-      .creds { columns: 1; }
-      .pub-thumb { display: none; }
-      .voice { padding: 1.5rem 0; }
-      .voice figcaption { order: 0; }
-      .voice .quote { font-size: var(--t3); line-height: 1.55; margin-left: .42em; }
-      .voice figcaption { margin-left: calc(var(--t3) * .42); }
-      .hub-quote figcaption { margin-left: calc(var(--t4) * .42); }
-      .hub-quote .quote { margin-left: .42em; }
-      .pub-book { display: flow-root; padding-bottom: 1rem; }
-      .pub-book img { float: left; width: 122px; margin: .25rem 1.25rem .75rem 0; }
-      .pub-book h3 { font-size: var(--t3); }
-      .pub-more { clear: both; }
-      .pub, .pub:first-child { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 1.25rem 0 .75rem; }
-      .pub:first-child h3 { font-size: var(--t3); }
       .btn { width: 100%; }
       .footer-inner { grid-template-columns: minmax(0, 1fr); }
     }
+    @media (max-width: 23em) { .about-glance dl { grid-template-columns: minmax(0, 1fr); } }
     /* Text so large that a line holds only a few words: hyphenate long ones properly and stop floating the cover */
     @media (max-width: 15em) {
       body { hyphens: auto; }
       h1, .nav-logo, .contact-info dd { hyphens: none; }
       .contact-info dd a { font-size: min(1rem, 8vw); }
-      .pub-book img { float: none; }
       .btn { padding-inline: .5rem; hyphens: none; }
       .form-submit .btn { min-width: 0; }
       .swap > span { white-space: normal; }
-      .topic-tiles li { flex-basis: 11rem; max-width: none; }
+      .contact-form { padding: 1.25rem 0; background: none; }
+      .proof dl > div { flex-direction: column-reverse; align-items: flex-start; gap: .25rem; padding-block: .5rem; }
+      .proof dd { flex: none; }
+      .nav-book { display: none; } /* the same button stands under the name */
     }
     /* A phone held sideways: whole face, and the button inside the first screen */
     @media (max-height: 31em) and (orientation: landscape) {
@@ -455,8 +500,8 @@
       .hero-photo { order: 0; aspect-ratio: auto; }
       .hero-photo img { object-position: 50% 15%; }
       .hero-text { padding: 1rem 1.5rem 1rem var(--gutter); }
-      .hero-text h1 { font-size: var(--t6); }
-      .hero-role { font-size: var(--t3); margin-top: .5rem; max-width: none; }
+      .hero-name { font-size: var(--t2); margin-bottom: .375rem; }
+      .hero-role { font-size: 2rem; }
       .hero-line { font-size: var(--t2); line-height: 1.5; margin: .5rem 0 1rem; max-width: none; }
       .hero-text .btn { width: auto; }
     }
@@ -472,7 +517,7 @@
       .form-group select { appearance: auto; background-image: none; }
     }
     @media print { .quote.is-waiting { opacity: 1; } .hero-photo.is-masked { clip-path: none; } }
-  </style>
+    </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -486,24 +531,27 @@
     <ul class="nav-links">
       <li><a href="#services">Services</a></li>
       <li><a href="#speaking">Speaking</a></li>
-      <li><a href="#hub">Education</a></li>
-      <li><a href="#about">About</a></li>
       <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#about">About</a></li>
       <li><a href="#publications">Publications</a></li>
-      <li><a href="#contact" class="nav-cta">Send an enquiry</a></li>
+      <li><a href="#hub">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
     </ul>
+    <div class="nav-end">
+    <a class="nav-book" href="https://outlook.office.com/bookwithme/user/c87cc005ce2d49d09e9eb81901bd0b46@pcce.co.uk?anonymous&ep=signature&ismsaljsauthenabled" target="_blank" rel="noopener">Book a meeting</a>
     <button class="hamburger" aria-label="Menu" id="menuButton" aria-expanded="false" aria-controls="navMobile">
       <span></span><span></span><span></span>
     </button>
+    </div>
   </div>
   <div class="nav-mobile" id="navMobile">
     <ul>
       <li><a href="#services">Services</a></li>
       <li><a href="#speaking">Speaking</a></li>
-      <li><a href="#hub">Education</a></li>
-      <li><a href="#about">About</a></li>
       <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#about">About</a></li>
       <li><a href="#publications">Publications</a></li>
+      <li><a href="#hub">Education</a></li>
       <li><a href="#contact">Send an enquiry</a></li>
     </ul>
   </div>
@@ -513,16 +561,15 @@
 <!-- ── HERO ──────────────────────────────────────────────────── -->
 <section id="hero">
   <div class="hero-text">
-    <h1>Danny Bartlett</h1>
-    <p class="hero-role">Pharmacist consulting across all aspects of primary care</p>
+    <h1><span class="hero-name">Danny Bartlett</span> <span class="hero-role">Pharmacist consulting across all aspects of primary care</span></h1>
     <p class="hero-line">Founder and managing director of Primary Care Clinical Excellence, and one of the UK’s most sought-after primary care speakers, driving better medicines, better teams, and better patient outcomes.</p>
     <div class="actions">
-      <a class="btn" href="https://outlook.office.com/bookwithme/user/c87cc005ce2d49d09e9eb81901bd0b46@pcce.co.uk?anonymous&ep=signature&ismsaljsauthenabled" target="_blank" rel="noopener">Book a meeting</a>
+      <a class="btn btn-on-dark" href="https://outlook.office.com/bookwithme/user/c87cc005ce2d49d09e9eb81901bd0b46@pcce.co.uk?anonymous&ep=signature&ismsaljsauthenabled" target="_blank" rel="noopener">Book a meeting</a>
       <a class="link-more" href="#speaking"><span>View speaking topics</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
     </div>
   </div>
   <div class="hero-photo" id="heroPhoto">
-    <img src="assets/danny-1764.webp" srcset="assets/danny-900.webp 900w, assets/danny-1764.webp 1764w" sizes="(max-width: 760px) 100vw, 75vw" width="1764" height="1176" fetchpriority="high" alt="Danny Bartlett, smiling, beside a window and a leafy plant" />
+    <img src="assets/danny-1764.webp" srcset="assets/danny-900.webp 900w, assets/danny-1764.webp 1764w" sizes="(max-width: 760px) 125vw, 80vw" width="1764" height="1176" fetchpriority="high" alt="Danny Bartlett, smiling, beside a window and a leafy plant" />
   </div>
 </section>
 <script>
@@ -552,17 +599,19 @@
     <h2 class="section-title">How I can help you</h2>
     <p class="section-subtitle">From national conference speaking and prescribing education to board-level governance and market access advisory — evidence-based expertise tailored to NHS organisations, primary care networks, ICBs, higher education, and healthcare industry.</p>
     <div class="offers">
-      <div class="offer">
+      <div class="offer offer-speak">
+        <figure><div class="offer-pic"><img src="assets/congress-1400.webp" srcset="assets/congress-800.webp 800w, assets/congress-1400.webp 1400w" sizes="(max-width: 760px) 100vw, 710px" width="1400" height="1247" loading="lazy" decoding="async" alt="Danny Bartlett speaking from the lectern at Clinical Pharmacy Congress, seen from the audience" /></div><figcaption class="under">Clinical Pharmacy Congress</figcaption></figure>
         <div>
           <h3>Speak</h3>
           <p class="offer-line">Keynote speaker and workshop facilitator at national, regional and international events.</p>
           <a class="link-more" href="#speaking"><span>View topics</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
         </div>
         <div class="offer-list">
-          <details open><summary>National &amp; regional conference speaking</summary><p>Invited keynote speaker and workshop facilitator at 150+ national, regional and international events — reaching an estimated 20,000+ NHS clinicians. From Best Practice and Clinical Pharmacy Congress to HSJ Medicines Forum and Cardiovascular &amp; Diabetes Professional Care, Danny delivers evidence-led sessions that translate policy into frontline prescribing practice.</p></details>
+          <details><summary>National &amp; regional conference speaking</summary><p>Invited keynote speaker and workshop facilitator at 150+ national, regional and international events — reaching an estimated 20,000+ NHS clinicians. From Best Practice and Clinical Pharmacy Congress to HSJ Medicines Forum and Cardiovascular &amp; Diabetes Professional Care, Danny delivers evidence-led sessions that translate policy into frontline prescribing practice.</p></details>
         </div>
       </div>
-      <div class="offer">
+      <div class="offer offer-teach">
+        <figure><div class="offer-pic"><img src="assets/ielf-1179.webp" srcset="assets/stage-ielf.webp 800w, assets/ielf-1179.webp 1179w" sizes="(max-width: 760px) 100vw, 620px" width="1179" height="793" loading="lazy" decoding="async" alt="Danny Bartlett teaching with a microphone at the NHS England iELF Programme" /></div><figcaption class="under">NHS England iELF Programme</figcaption></figure>
         <div>
           <h3>Teach</h3>
           <p class="offer-line">Bespoke education for prescribers and multi-disciplinary teams.</p>
@@ -573,7 +622,7 @@
           <details><summary>Mentoring &amp; professional coaching</summary><p>One-to-one and group mentoring and professional coaching for all clinicians. A Sussex Training Hub trained coach and mentor, and Senior Fellow of the Higher Education Academy, Danny supports new-to-practice clinicians, aspiring clinical leaders and experienced professionals to build confidence, capability and career clarity.</p></details>
         </div>
       </div>
-      <div class="offer">
+      <div class="offer offer-advise">
         <div>
           <h3>Advise and produce</h3>
           <p class="offer-line">Practical, evidence-based consultancy for healthcare and digital organisations seeking measurable service improvement.</p>
@@ -594,9 +643,17 @@
 
 <!-- ── SPEAKING ────────────────────────────────────────────────── -->
 <section id="speaking">
-  <div class="section-inner">
-    <h2 class="section-title">Popular speaking topics</h2>
+  <figure class="stage-lead">
+    <img src="assets/forum-1866.webp" srcset="assets/forum-960.webp 960w, assets/forum-1866.webp 1866w" sizes="100vw" width="1866" height="1248" loading="lazy" decoding="async" alt="Danny Bartlett speaking to a full audience at the Strategy and Policy Forum, Clinical Pharmacy Congress" />
+    <div class="stage-words"><div>
+      <div>
+        <h2 class="section-title">Popular speaking topics</h2>
     <p class="section-subtitle">Evidence-led, practically grounded sessions that resonate with primary care audiences — from frontline prescribers to ICB medicines leads and pharmacy educators.</p>
+      </div>
+      <figcaption>Strategy &amp; Policy Forum · Clinical Pharmacy Congress</figcaption>
+    </div></div>
+  </figure>
+  <div class="section-inner">
     <div class="talks">
       <details class="talk">
         <summary><span><span class="label">Medicines optimisation</span><strong>Deprescribing in primary care: a framework for safer, smarter prescribing</strong></span></summary>
@@ -623,16 +680,11 @@
         <p>A practical QI toolkit for busy primary care teams — stripping out the jargon and focusing on the methods that drive sustainable, measurable improvement in under-resourced settings.</p>
       </details>
     </div>
-    <div class="stage" id="stage">
-      <figure><img src="assets/stage-strategy-forum.webp" width="800" height="536" alt="Danny Bartlett at CPC Strategy & Policy Forum" loading="lazy" decoding="async" /><figcaption>Strategy &amp; Policy Forum · Clinical Pharmacy Congress</figcaption></figure>
-      <figure><img src="assets/stage-cpc.webp" width="800" height="713" alt="Danny Bartlett speaking at Clinical Pharmacy Congress" loading="lazy" decoding="async" /><figcaption>Clinical Pharmacy Congress</figcaption></figure>
-      <figure><img src="assets/stage-ielf.webp" width="800" height="539" alt="Danny Bartlett at NHS England iELF Programme" loading="lazy" decoding="async" /><figcaption>NHS England iELF Programme</figcaption></figure>
-      <figure><img src="assets/stage-demec.webp" width="800" height="1067" alt="Danny Bartlett at DEMEC 2025, ICC Birmingham" loading="lazy" decoding="async" /><figcaption>DEMEC 2025 · ICC Birmingham</figcaption></figure>
-    </div>
-    <div class="speaking-foot">
     <div class="venues">
+      <div>
       <p class="label">Previous speaking venues include</p>
-      <ul><li>Best Practice Birmingham</li><li>Clinical Pharmacy Congress</li><li>HSJ Medicines Forum</li><li>Cardiovascular &amp; Diabetes Professional Care</li><li>Best Practice London</li><li>CPC North</li><li>Sussex ICB Prescribing Events</li><li>Pharmacy Management ICB Medicines Forum</li><li>DPC</li><li>Sussex Prescribing Network</li><li>Brighton &amp; Worthing Clinician Forums</li></ul>
+      <ul><li>Best Practice Birmingham</li><li>Clinical Pharmacy Congress</li><li>HSJ Medicines Forum</li><li>Cardiovascular &amp; Diabetes Professional Care</li><li>Best Practice London</li><li>CPC North</li><li>Sussex ICB Prescribing Events</li><li>Pharmacy Management ICB Medicines Forum</li><li>DPC</li><li>Sussex Prescribing Network</li><li>Brighton &amp; Worthing Clinician Forums</li></ul></div>
+      <figure><img src="assets/stage-demec.webp" width="800" height="1067" alt="Danny Bartlett at DEMEC 2025, ICC Birmingham" loading="lazy" decoding="async" /><figcaption>DEMEC 2025 · ICC Birmingham</figcaption></figure>
     </div>
     <div class="speaking-cta">
       <p>Looking for a speaker for your next event? I’d love to discuss a bespoke session for your audience.</p>
@@ -641,6 +693,171 @@
         <a class="link-more" href="#contact"><span>Send an enquiry</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ───────────────────────────────────────────── -->
+<section id="testimonials">
+  <div class="section-inner">
+    <h2 class="section-title">What people say</h2>
+    <p class="section-subtitle">Feedback from clinicians, event organisers, and organisations across primary care.</p>
+    <!-- The first three stand open, in the order they have always had. Danny chooses which three lead: move the <figure> blocks. -->
+    <div class="voices">
+      <figure class="voice">
+        <blockquote class="quote">“Danny is a consummate professional. He’s a popular speaker at our events. He speaks with clarity and confidence on a whole range of issues relevant to NHS and wider healthcare professionals. He’s collaborative and extremely supportive of what our events have been trying to achieve. He’s also delivered brilliant in-person training to our own teams to get them up to speed with the pharmacy landscape. I wouldn’t hesitate to recommend working with Danny.”</blockquote>
+        <figcaption><strong>Liam R.</strong><span>Healthcare Portfolio Director</span></figcaption>
+      </figure>
+      <figure class="voice">
+        <blockquote class="quote">“Danny personifies all that is positive about the new generation of pharmacists. His strategic thinking, presentational skills and problem solving are all grounded in advanced clinical practice but with peripheral vision that goes much further than medicines. He has an extremely valuable combination of applied intelligence and practical experience that is rare but powerful. This allows him to see unusual solutions and to convey them effectively.”</blockquote>
+        <figcaption><strong>David Thorne</strong><span>NHS Transformation Director and Market Access Consultant</span></figcaption>
+      </figure>
+      <figure class="voice">
+        <blockquote class="quote">“Danny is an absolute star! He’s friendly, knowledgeable, and effective at whatever he gets involved in. He always seems to make training and education fun and inspiring…”</blockquote>
+        <figcaption><strong>Mike Maguire</strong><span>Head of Education and Clinical Services</span></figcaption>
+      </figure>
+    </div>
+    <details class="more-voices">
+      <summary>More from colleagues</summary>
+      <figure class="voice">
+        <blockquote class="quote">“Danny brings an impressive combination of authenticity in his clinical practice, with superb approachability in his communication skills. His ability to take the complex in policy to making things tangible in the doing of it in real-world practice simpler, is first-rate. Whether sharing his care experiences on stage as a speaker, or leading/coaching in educational settings, he is exemplary and impactful in his work delivery.”</blockquote>
+        <figcaption><strong>Michael Lennox</strong><span>Community Pharmacy Policy and Practice Lead</span></figcaption>
+      </figure>
+      <figure class="voice">
+        <blockquote class="quote">“Danny has made a significant contribution to the development of pharmacy professionals across the UK. What sets him apart is his ability to connect theory with real-world practice, helping people develop the confidence, perspective and leadership skills needed to influence change in increasingly complex healthcare systems.”</blockquote>
+        <figcaption><strong>Ewan Maule</strong><span>Clinical Director</span></figcaption>
+      </figure>
+      <figure class="voice">
+        <blockquote class="quote">“It has been a pleasure working with Danny to create educational resources that aim to improve outcomes for many patients living with cardio-renal-metabolic conditions across the UK. Danny’s passion for patient care is clear to see and it has been energising working together throughout this project in recognising and managing this patient population earlier in the care pathway.”</blockquote>
+        <figcaption><strong>Harry Vowles</strong><span>Professional Relations Manager, Boehringer Ingelheim</span></figcaption>
+      </figure>
+    </details>
+  </div>
+</section>
+
+<!-- ── ABOUT ──────────────────────────────────────────────────── -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-photo"><img src="assets/danny-speaking-580.webp" width="580" height="715" loading="lazy" decoding="async" alt="Danny Bartlett mid-talk, wearing a headset microphone and a speaker badge" /></div>
+      <div class="about-content">
+        <h2 class="section-title">Pharmacist. Educator. Strategist.</h2>
+        <p>Danny Bartlett is a national Key Opinion Leader and pharmacist consulting across all aspects of primary care, operating at the intersection of medicines optimisation, prescribing policy, workforce education, and healthcare strategy. As <strong>Clinical Lead for the South East Primary Care School (NHS England)</strong>, he provides regional strategic oversight of multi-professional education across Kent and Medway, Surrey, Sussex, Thames Valley, Hampshire and the Isle of Wight.</p>
+        <p>A <strong>former Board Member of the English Pharmacy Board (Royal Pharmaceutical Society, 2023–2026)</strong> and current <strong>Panel Member for the General Pharmaceutical Council’s</strong> national accreditation process, Danny contributes at the highest levels of professional governance. He is <strong>Clinical Director for Pharmacy at Well Life Clinic Group</strong>, and is also <strong>Deputy Course Lead and Senior Lecturer</strong> in Pharmacist Independent Prescribing at the University of Brighton, and co-author of a <a href="https://www.classprofessional.co.uk/books-ebooks/recently-published/medicines-management-preparing-for-independent-prescribing" target="_blank" rel="noopener">recently published book on medicines management in primary care</a> (Class Professional, 2026).</p>
+        <p>With a publishing record spanning <em>BMJ Open</em>, the <em>Pharmaceutical Journal</em>, and <em>Chemist &amp; Druggist</em>, Danny combines academic rigour with the practical credibility of over a decade on the front line of primary care.</p>
+        <details class="roles">
+          <summary>Roles and qualifications</summary>
+          <ul class="role-list">
+          <li><strong>Clinical Director for Pharmacy</strong> – Well Life Clinic Group (2026–present)</li>
+          <li><strong>Clinical Lead, South East Primary Care School</strong> – NHS England (2026–present; previously Kent, Surrey &amp; Sussex from Oct 2024)</li>
+          <li><strong>Board Member, English Pharmacy Board</strong> – Royal Pharmaceutical Society (Jun 2023–May 2026)</li>
+          <li><strong>Deputy Course Lead &amp; Senior Lecturer</strong> – University of Brighton, Independent Prescribing (Sep 2022–present)</li>
+          <li><strong>Panel Member – Accreditation &amp; Recognition</strong> – General Pharmaceutical Council (Jun 2025–present)</li>
+          <li><strong>Non-Executive Director</strong> – Morph &amp; The Pharmacist Network (Jun 2025–present)</li>
+        </ul>
+          <ul class="creds">
+            <li>MPharm – University of Reading</li>
+            <li>Independent Prescriber</li>
+            <li>PGCert Strategic Leadership</li>
+            <li>Clinical Director for Pharmacy – Well Life Clinic</li>
+            <li>NHS England Clinical Lead – South East</li>
+            <li>RPS Board Member (2023–2026)</li>
+            <li>GPhC Panel Member</li>
+            <li>University of Brighton – Senior Lecturer</li>
+            <li>Deprescribing Specialist</li>
+            <li>Parkinson’s Medicines Reviews</li>
+          </ul>
+        </details>
+        <div class="actions">
+          <a class="btn" href="#contact">Send an enquiry</a>
+          <a class="link-more" href="https://outlook.office.com/bookwithme/user/c87cc005ce2d49d09e9eb81901bd0b46@pcce.co.uk?anonymous&ep=signature&ismsaljsauthenabled" target="_blank" rel="noopener"><span>Book a meeting</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+        </div>
+      </div>
+      <aside class="about-glance" aria-label="Danny at a glance">
+        <h3>At a glance</h3>
+        <dl>
+          <div><dt>WLC</dt><dd>Clinical Director for Pharmacy, Well Life Clinic Group</dd></div>
+          <div><dt>RPS</dt><dd>Former English Pharmacy Board member, 2023 to 2026</dd></div>
+          <div><dt>GPhC</dt><dd>Panel member for national accreditation</dd></div>
+          <div><dt>2026</dt><dd>Co-author, Medicines Management (Class Professional)</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ── PUBLICATIONS ───────────────────────────────────────────── -->
+<section id="publications">
+  <div class="section-inner">
+    <h2 class="section-title">Peer-reviewed research, books &amp; commentary</h2>
+    <p class="section-subtitle">Published academic work, clinical commentary, and thought leadership across primary care pharmacy, medicines optimisation, and workforce development.</p>
+    <article class="pub-book">
+      <div class="pub-cover"><img src="assets/pub-book.webp" width="360" height="511" alt="Medicines Management book cover" loading="lazy" decoding="async" /></div>
+      <div>
+        <p class="label">Book</p>
+        <h3>Medicines Management: A Quick Reference Guide for Allied Health Professionals in Primary Care</h3>
+        <p class="pub-meta">Class Professional Publishing &nbsp;·&nbsp; Co-authored with Matt Dixon &nbsp;·&nbsp; Published June 2026</p>
+        <div class="pub-more">
+          <a class="link-more" href="https://www.classprofessional.co.uk/books-ebooks/recently-published/medicines-management-preparing-for-independent-prescribing" target="_blank" rel="noopener"><span>Order on Class Professional</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+          <details><summary>Summary</summary><p>A practical, clinician-facing reference guide for allied health professionals working in primary care settings. Covering medicines optimisation, safe prescribing, high-risk drugs, and structured medication review, this book equips pharmacists, nurses, and AHPs with the tools they need for confident, evidence-based medicines management in general practice and PCNs.</p></details>
+        </div>
+      </div>
+    </article>
+    <div class="pub-list">
+    <article class="pub">
+      <p class="label">Peer-reviewed research</p>
+      <div>
+        <h3>A Modified Delphi Consensus to Reframe and Prioritise the Management of Chronic Insomnia in UK Primary Care</h3>
+        <p class="pub-meta">BMJ Open &nbsp;·&nbsp; Volume 15, Issue 11 &nbsp;·&nbsp; 2025 &nbsp;·&nbsp; Steering group member &amp; co-author</p>
+        <div class="pub-more">
+          <a class="link-more" href="https://bmjopen.bmj.com/content/15/11/e104341" target="_blank" rel="noopener" aria-label="Read the paper: A Modified Delphi Consensus to Reframe and Prioritise the Management of Chronic Insomnia in UK Primary Care"><span>Read the paper</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+          <details><summary>Summary</summary><p>A national modified Delphi consensus study involving 201 UK healthcare professionals — GPs, pharmacists, and sleep specialists — generating 37 evidence-based recommendations to improve the diagnosis and management of chronic insomnia in primary care. The study highlights systemic under-recognition of insomnia and calls for it to be treated as a stand-alone chronic condition.</p></details>
+        </div>
+      </div>
+    </article>
+    <article class="pub">
+      <p class="label">Opinion</p>
+      <div>
+        <h3>What a Primary Care Network Pharmacist Really Does</h3>
+        <p class="pub-meta">The Pharmaceutical Journal &nbsp;·&nbsp; Author</p>
+        <div class="pub-more">
+          <a class="link-more" href="https://pharmaceutical-journal.com/article/opinion/what-a-primary-care-network-pharmacist-really-does" target="_blank" rel="noopener" aria-label="Read the article: What a Primary Care Network Pharmacist Really Does"><span>Read the article</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+          <details><summary>Summary</summary><p>An inside account of the expanding and evolving role of clinical pharmacists within primary care networks — demystifying the day-to-day reality of PCN pharmacy practice and making the case for the profession’s central role in delivering NHS primary care transformation.</p></details>
+        </div>
+      </div>
+    </article>
+    <article class="pub">
+      <p class="label">News &amp; Research</p>
+      <div>
+        <h3>SMRs Cut Prescribing of Potentially Inappropriate Medicines by Up to 40%</h3>
+        <p class="pub-meta">The Pharmaceutical Journal &nbsp;·&nbsp; Contributor</p>
+        <div class="pub-more">
+          <a class="link-more" href="https://pharmaceutical-journal.com/article/news/smrs-cut-prescribing-of-potentially-inappropriate-medicines-by-up-to-40" target="_blank" rel="noopener" aria-label="Read the article: SMRs Cut Prescribing of Potentially Inappropriate Medicines by Up to 40%"><span>Read the article</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+          <details><summary>Summary</summary><p>Reporting on the significant clinical impact of structured medication reviews (SMRs) conducted by clinical pharmacists in primary care, demonstrating measurable reductions in potentially inappropriate prescribing and highlighting the value of pharmacist-led interventions in reducing medicines-related harm.</p></details>
+        </div>
+      </div>
+    </article>
+    <article class="pub">
+      <p class="label">Opinion</p>
+      <div>
+        <h3>We Must Build a Supportive and Safe Structure for Primary Care Pharmacy Teams</h3>
+        <p class="pub-meta">The Pharmaceutical Journal &nbsp;·&nbsp; Author</p>
+        <div class="pub-more">
+          <a class="link-more" href="https://pharmaceutical-journal.com/article/opinion/we-must-build-a-supportive-and-safe-structure-for-primary-care-pharmacy-teams" target="_blank" rel="noopener" aria-label="Read the article: We Must Build a Supportive and Safe Structure for Primary Care Pharmacy Teams"><span>Read the article</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+          <details><summary>Summary</summary><p>Calling for robust governance, clinical supervision, and professional support structures as increasing numbers of pharmacists move into general practice. Sets out what safe, effective ARRS pharmacy workforce integration requires — from competency frameworks to leadership accountability.</p></details>
+        </div>
+      </div>
+    </article>
+    <article class="pub">
+      <p class="label">Opinion</p>
+      <div>
+        <h3>How Fearful Medication Requests Have Wreaked Havoc on My General Practice During the COVID-19 Pandemic</h3>
+        <p class="pub-meta">The Pharmaceutical Journal &nbsp;·&nbsp; June 2020 &nbsp;·&nbsp; Author</p>
+        <div class="pub-more">
+          <a class="link-more" href="https://pharmaceutical-journal.com/article/opinion/how-fearful-medication-requests-have-wreaked-havoc-on-my-general-practice-during-the-covid-19-pandemic" target="_blank" rel="noopener" aria-label="Read the article: How Fearful Medication Requests Have Wreaked Havoc on My General Practice During the COVID-19 Pandemic"><span>Read the article</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+          <details><summary>Summary</summary><p>A frontline account of the medicines-related pressures facing primary care during the COVID-19 pandemic — exploring how media-driven patient anxieties around medication generated a wave of inappropriate requests and what pharmacists and GPs can do to manage demand safely and compassionately.</p></details>
+        </div>
+      </div>
+    </article>
     </div>
   </div>
 </section>
@@ -715,176 +932,6 @@
   </div>
 </section>
 
-<!-- ── ABOUT ──────────────────────────────────────────────────── -->
-<section id="about">
-  <div class="section-inner">
-    <div class="about-grid">
-      <div class="about-content">
-        <h2 class="section-title">Pharmacist. Educator. Strategist.</h2>
-        <p>Danny Bartlett is a national Key Opinion Leader and pharmacist consulting across all aspects of primary care, operating at the intersection of medicines optimisation, prescribing policy, workforce education, and healthcare strategy. As <strong>Clinical Lead for the South East Primary Care School (NHS England)</strong>, he provides regional strategic oversight of multi-professional education across Kent and Medway, Surrey, Sussex, Thames Valley, Hampshire and the Isle of Wight.</p>
-        <p>A <strong>former Board Member of the English Pharmacy Board (Royal Pharmaceutical Society, 2023–2026)</strong> and current <strong>Panel Member for the General Pharmaceutical Council’s</strong> national accreditation process, Danny contributes at the highest levels of professional governance. He is <strong>Clinical Director for Pharmacy at Well Life Clinic Group</strong>, and is also <strong>Deputy Course Lead and Senior Lecturer</strong> in Pharmacist Independent Prescribing at the University of Brighton, and co-author of a <a href="https://www.classprofessional.co.uk/books-ebooks/recently-published/medicines-management-preparing-for-independent-prescribing" target="_blank" rel="noopener">recently published book on medicines management in primary care</a> (Class Professional, 2026).</p>
-        <p>With a publishing record spanning <em>BMJ Open</em>, the <em>Pharmaceutical Journal</em>, and <em>Chemist &amp; Druggist</em>, Danny combines academic rigour with the practical credibility of over a decade on the front line of primary care.</p>
-        <details class="roles">
-          <summary>Roles and qualifications</summary>
-          <ul class="role-list">
-          <li><strong>Clinical Director for Pharmacy</strong> – Well Life Clinic Group (2026–present)</li>
-          <li><strong>Clinical Lead, South East Primary Care School</strong> – NHS England (2026–present; previously Kent, Surrey &amp; Sussex from Oct 2024)</li>
-          <li><strong>Board Member, English Pharmacy Board</strong> – Royal Pharmaceutical Society (Jun 2023–May 2026)</li>
-          <li><strong>Deputy Course Lead &amp; Senior Lecturer</strong> – University of Brighton, Independent Prescribing (Sep 2022–present)</li>
-          <li><strong>Panel Member – Accreditation &amp; Recognition</strong> – General Pharmaceutical Council (Jun 2025–present)</li>
-          <li><strong>Non-Executive Director</strong> – Morph &amp; The Pharmacist Network (Jun 2025–present)</li>
-        </ul>
-          <ul class="creds">
-            <li>MPharm – University of Reading</li>
-            <li>Independent Prescriber</li>
-            <li>PGCert Strategic Leadership</li>
-            <li>Clinical Director for Pharmacy – Well Life Clinic</li>
-            <li>NHS England Clinical Lead – South East</li>
-            <li>RPS Board Member (2023–2026)</li>
-            <li>GPhC Panel Member</li>
-            <li>University of Brighton – Senior Lecturer</li>
-            <li>Deprescribing Specialist</li>
-            <li>Parkinson’s Medicines Reviews</li>
-          </ul>
-        </details>
-        <div class="actions">
-          <a class="btn" href="#contact">Send an enquiry</a>
-          <a class="link-more" href="https://outlook.office.com/bookwithme/user/c87cc005ce2d49d09e9eb81901bd0b46@pcce.co.uk?anonymous&ep=signature&ismsaljsauthenabled" target="_blank" rel="noopener"><span>Book a meeting</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
-        </div>
-      </div>
-      <aside class="about-glance" aria-label="Danny at a glance">
-        <h3>At a glance</h3>
-        <dl>
-          <div><dt>WLC</dt><dd>Clinical Director for Pharmacy, Well Life Clinic Group</dd></div>
-          <div><dt>RPS</dt><dd>Former English Pharmacy Board member, 2023 to 2026</dd></div>
-          <div><dt>GPhC</dt><dd>Panel member for national accreditation</dd></div>
-          <div><dt>2026</dt><dd>Co-author, Medicines Management (Class Professional)</dd></div>
-        </dl>
-      </aside>
-    </div>
-  </div>
-</section>
-
-<!-- ── TESTIMONIALS ───────────────────────────────────────────── -->
-<section id="testimonials">
-  <div class="section-inner">
-    <h2 class="section-title">What people say</h2>
-    <p class="section-subtitle">Feedback from clinicians, event organisers, and organisations across primary care.</p>
-    <!-- The first three stand open, in the order they have always had. Danny chooses which three lead: move the <figure> blocks. -->
-    <div class="voices">
-      <figure class="voice">
-        <blockquote class="quote">“Danny is a consummate professional. He’s a popular speaker at our events. He speaks with clarity and confidence on a whole range of issues relevant to NHS and wider healthcare professionals. He’s collaborative and extremely supportive of what our events have been trying to achieve. He’s also delivered brilliant in-person training to our own teams to get them up to speed with the pharmacy landscape. I wouldn’t hesitate to recommend working with Danny.”</blockquote>
-        <figcaption><strong>Liam R.</strong><span>Healthcare Portfolio Director</span></figcaption>
-      </figure>
-      <figure class="voice">
-        <blockquote class="quote">“Danny personifies all that is positive about the new generation of pharmacists. His strategic thinking, presentational skills and problem solving are all grounded in advanced clinical practice but with peripheral vision that goes much further than medicines. He has an extremely valuable combination of applied intelligence and practical experience that is rare but powerful. This allows him to see unusual solutions and to convey them effectively.”</blockquote>
-        <figcaption><strong>David Thorne</strong><span>NHS Transformation Director and Market Access Consultant</span></figcaption>
-      </figure>
-      <figure class="voice">
-        <blockquote class="quote">“Danny is an absolute star! He’s friendly, knowledgeable, and effective at whatever he gets involved in. He always seems to make training and education fun and inspiring…”</blockquote>
-        <figcaption><strong>Mike Maguire</strong><span>Head of Education and Clinical Services</span></figcaption>
-      </figure>
-    </div>
-    <details class="more-voices">
-      <summary>More from colleagues</summary>
-      <figure class="voice">
-        <blockquote class="quote">“Danny brings an impressive combination of authenticity in his clinical practice, with superb approachability in his communication skills. His ability to take the complex in policy to making things tangible in the doing of it in real-world practice simpler, is first-rate. Whether sharing his care experiences on stage as a speaker, or leading/coaching in educational settings, he is exemplary and impactful in his work delivery.”</blockquote>
-        <figcaption><strong>Michael Lennox</strong><span>Community Pharmacy Policy and Practice Lead</span></figcaption>
-      </figure>
-      <figure class="voice">
-        <blockquote class="quote">“Danny has made a significant contribution to the development of pharmacy professionals across the UK. What sets him apart is his ability to connect theory with real-world practice, helping people develop the confidence, perspective and leadership skills needed to influence change in increasingly complex healthcare systems.”</blockquote>
-        <figcaption><strong>Ewan Maule</strong><span>Clinical Director</span></figcaption>
-      </figure>
-      <figure class="voice">
-        <blockquote class="quote">“It has been a pleasure working with Danny to create educational resources that aim to improve outcomes for many patients living with cardio-renal-metabolic conditions across the UK. Danny’s passion for patient care is clear to see and it has been energising working together throughout this project in recognising and managing this patient population earlier in the care pathway.”</blockquote>
-        <figcaption><strong>Harry Vowles</strong><span>Professional Relations Manager, Boehringer Ingelheim</span></figcaption>
-      </figure>
-    </details>
-  </div>
-</section>
-
-<!-- ── PUBLICATIONS ───────────────────────────────────────────── -->
-<section id="publications">
-  <div class="section-inner">
-    <h2 class="section-title">Peer-reviewed research, books &amp; commentary</h2>
-    <p class="section-subtitle">Published academic work, clinical commentary, and thought leadership across primary care pharmacy, medicines optimisation, and workforce development.</p>
-    <article class="pub-book">
-      <img src="assets/pub-book.webp" width="360" height="511" alt="Medicines Management book cover" loading="lazy" decoding="async" />
-      <div>
-        <p class="label">Book</p>
-        <h3>Medicines Management: A Quick Reference Guide for Allied Health Professionals in Primary Care</h3>
-        <p class="pub-meta">Class Professional Publishing &nbsp;·&nbsp; Co-authored with Matt Dixon &nbsp;·&nbsp; Published June 2026</p>
-        <div class="pub-more">
-          <a class="link-more" href="https://www.classprofessional.co.uk/books-ebooks/recently-published/medicines-management-preparing-for-independent-prescribing" target="_blank" rel="noopener"><span>Order on Class Professional</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
-          <details><summary>Summary</summary><p>A practical, clinician-facing reference guide for allied health professionals working in primary care settings. Covering medicines optimisation, safe prescribing, high-risk drugs, and structured medication review, this book equips pharmacists, nurses, and AHPs with the tools they need for confident, evidence-based medicines management in general practice and PCNs.</p></details>
-        </div>
-      </div>
-    </article>
-    <div class="pub-list">
-    <article class="pub">
-      <img class="pub-thumb" src="assets/pub-bmj.webp" width="900" height="322" alt="BMJ Open" loading="lazy" decoding="async" />
-      <div>
-        <p class="label">Peer-reviewed research</p>
-        <h3>A Modified Delphi Consensus to Reframe and Prioritise the Management of Chronic Insomnia in UK Primary Care</h3>
-        <p class="pub-meta">BMJ Open &nbsp;·&nbsp; Volume 15, Issue 11 &nbsp;·&nbsp; 2025 &nbsp;·&nbsp; Steering group member &amp; co-author</p>
-        <div class="pub-more">
-          <a class="link-more" href="https://bmjopen.bmj.com/content/15/11/e104341" target="_blank" rel="noopener" aria-label="Read the paper: A Modified Delphi Consensus to Reframe and Prioritise the Management of Chronic Insomnia in UK Primary Care"><span>Read the paper</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
-          <details><summary>Summary</summary><p>A national modified Delphi consensus study involving 201 UK healthcare professionals — GPs, pharmacists, and sleep specialists — generating 37 evidence-based recommendations to improve the diagnosis and management of chronic insomnia in primary care. The study highlights systemic under-recognition of insomnia and calls for it to be treated as a stand-alone chronic condition.</p></details>
-        </div>
-      </div>
-    </article>
-    <article class="pub">
-      <img class="pub-thumb" src="assets/pub-pj-1.webp" width="900" height="322" alt="The Pharmaceutical Journal" loading="lazy" decoding="async" />
-      <div>
-        <p class="label">Opinion</p>
-        <h3>What a Primary Care Network Pharmacist Really Does</h3>
-        <p class="pub-meta">The Pharmaceutical Journal &nbsp;·&nbsp; Author</p>
-        <div class="pub-more">
-          <a class="link-more" href="https://pharmaceutical-journal.com/article/opinion/what-a-primary-care-network-pharmacist-really-does" target="_blank" rel="noopener" aria-label="Read the article: What a Primary Care Network Pharmacist Really Does"><span>Read the article</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
-          <details><summary>Summary</summary><p>An inside account of the expanding and evolving role of clinical pharmacists within primary care networks — demystifying the day-to-day reality of PCN pharmacy practice and making the case for the profession’s central role in delivering NHS primary care transformation.</p></details>
-        </div>
-      </div>
-    </article>
-    <article class="pub">
-      <img class="pub-thumb" src="assets/pub-pj-2.webp" width="900" height="322" alt="The Pharmaceutical Journal" loading="lazy" decoding="async" />
-      <div>
-        <p class="label">News &amp; Research</p>
-        <h3>SMRs Cut Prescribing of Potentially Inappropriate Medicines by Up to 40%</h3>
-        <p class="pub-meta">The Pharmaceutical Journal &nbsp;·&nbsp; Contributor</p>
-        <div class="pub-more">
-          <a class="link-more" href="https://pharmaceutical-journal.com/article/news/smrs-cut-prescribing-of-potentially-inappropriate-medicines-by-up-to-40" target="_blank" rel="noopener" aria-label="Read the article: SMRs Cut Prescribing of Potentially Inappropriate Medicines by Up to 40%"><span>Read the article</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
-          <details><summary>Summary</summary><p>Reporting on the significant clinical impact of structured medication reviews (SMRs) conducted by clinical pharmacists in primary care, demonstrating measurable reductions in potentially inappropriate prescribing and highlighting the value of pharmacist-led interventions in reducing medicines-related harm.</p></details>
-        </div>
-      </div>
-    </article>
-    <article class="pub">
-      <img class="pub-thumb" src="assets/pub-pj-3.webp" width="900" height="322" alt="The Pharmaceutical Journal" loading="lazy" decoding="async" />
-      <div>
-        <p class="label">Opinion</p>
-        <h3>We Must Build a Supportive and Safe Structure for Primary Care Pharmacy Teams</h3>
-        <p class="pub-meta">The Pharmaceutical Journal &nbsp;·&nbsp; Author</p>
-        <div class="pub-more">
-          <a class="link-more" href="https://pharmaceutical-journal.com/article/opinion/we-must-build-a-supportive-and-safe-structure-for-primary-care-pharmacy-teams" target="_blank" rel="noopener" aria-label="Read the article: We Must Build a Supportive and Safe Structure for Primary Care Pharmacy Teams"><span>Read the article</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
-          <details><summary>Summary</summary><p>Calling for robust governance, clinical supervision, and professional support structures as increasing numbers of pharmacists move into general practice. Sets out what safe, effective ARRS pharmacy workforce integration requires — from competency frameworks to leadership accountability.</p></details>
-        </div>
-      </div>
-    </article>
-    <article class="pub">
-      <img class="pub-thumb" src="assets/pub-pj-4.webp" width="900" height="322" alt="The Pharmaceutical Journal" loading="lazy" decoding="async" />
-      <div>
-        <p class="label">Opinion</p>
-        <h3>How Fearful Medication Requests Have Wreaked Havoc on My General Practice During the COVID-19 Pandemic</h3>
-        <p class="pub-meta">The Pharmaceutical Journal &nbsp;·&nbsp; June 2020 &nbsp;·&nbsp; Author</p>
-        <div class="pub-more">
-          <a class="link-more" href="https://pharmaceutical-journal.com/article/opinion/how-fearful-medication-requests-have-wreaked-havoc-on-my-general-practice-during-the-covid-19-pandemic" target="_blank" rel="noopener" aria-label="Read the article: How Fearful Medication Requests Have Wreaked Havoc on My General Practice During the COVID-19 Pandemic"><span>Read the article</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
-          <details><summary>Summary</summary><p>A frontline account of the medicines-related pressures facing primary care during the COVID-19 pandemic — exploring how media-driven patient anxieties around medication generated a wave of inappropriate requests and what pharmacists and GPs can do to manage demand safely and compassionately.</p></details>
-        </div>
-      </div>
-    </article>
-    </div>
-  </div>
-</section>
-
 <!-- ── CONTACT ────────────────────────────────────────────────── -->
 <section id="contact">
   <div class="section-inner">
@@ -892,12 +939,13 @@
       <div class="contact-info">
         <h2 class="section-title">Let’s work together</h2>
         <p>Whether you’re looking for a conference speaker, clinical educator, QI partner, or workforce consultant — I’d love to hear about your project. Fill in the form or reach out directly.</p>
+        <a class="btn" href="https://outlook.office.com/bookwithme/user/c87cc005ce2d49d09e9eb81901bd0b46@pcce.co.uk?anonymous&ep=signature&ismsaljsauthenabled" target="_blank" rel="noopener">Book a meeting</a>
+        <small>A Microsoft Teams invite is sent automatically</small>
         <dl>
           <div><dt>Email</dt><dd><a href="mailto:danny@pcce.co.uk">danny@pcce.co.uk</a></dd></div>
           <div><dt>Website</dt><dd><a href="https://www.pcce.co.uk">www.pcce.co.uk</a></dd></div>
           <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/danny-bartlett-sfhea-mrcpharm-ipresc-175593183" target="_blank" rel="noopener">Danny Bartlett on LinkedIn</a></dd></div>
         </dl>
-        <a class="link-more" href="https://outlook.office.com/bookwithme/user/c87cc005ce2d49d09e9eb81901bd0b46@pcce.co.uk?anonymous&ep=signature&ismsaljsauthenabled" target="_blank" rel="noopener"><span>Book a meeting</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
       </div>
       <form class="contact-form" id="contactForm">
           <div class="form-row">
@@ -956,12 +1004,12 @@
 <footer>
   <div class="footer-inner">
     <ul class="footer-links">
-      <li><a href="#about">About</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#speaking">Speaking</a></li>
-      <li><a href="#hub">Education</a></li>
       <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#about">About</a></li>
       <li><a href="#publications">Publications</a></li>
+      <li><a href="#hub">Education</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="footer-social">
@@ -1013,16 +1061,6 @@
       seen.unobserve(e.target); reveal(e.target);
     }), { threshold: .05 });
     document.querySelectorAll('.voices .quote').forEach(q => { q.classList.add('is-waiting'); seen.observe(q); });
-  })();
-
-  // The conference photographs scroll sideways on a phone: then, and only then, the strip takes keyboard focus
-  (() => {
-    const strip = document.getElementById('stage');
-    const set = () => {
-      const on = strip.scrollWidth > strip.clientWidth + 1;
-      for (const [k, v] of [['tabindex', '0'], ['role', 'group'], ['aria-label', 'Conference photographs']]) on ? strip.setAttribute(k, v) : strip.removeAttribute(k);
-    };
-    set(); addEventListener('resize', set);
   })();
 
   // ── Active nav link on scroll ──────────────────────────────
@@ -1227,43 +1265,6 @@
       card.replaceWith(box);
       stopPlaying = () => { box.replaceWith(card); stopPlaying = () => {}; };
       box.querySelector('iframe').focus();
-    });
-  })();
-
-  // ── Topic picture buttons: one per Short that has a picture; click jumps to it ──
-  (function topicTiles() {
-    const TILES = [
-      { img: 'ccb',        label: 'Calcium channel blockers',  tc: '#E05A4B', match: /calcium channel/i },
-      { img: 'statins',    label: 'Statins',                   tc: '#E05A4B', match: /statin/i },
-      { img: 'macrolides', label: 'Macrolide antibiotics',     tc: '#1F9AA3', match: /macrolide/i },
-      { img: 'glp1',       label: 'GLP-1 agonists',            tc: '#D08A12', match: /glp-1/i },
-      { img: 'careldopa',  label: 'Co-careldopa',              tc: '#7A63D8', match: /careldopa/i },
-      { img: 'sglt2',      label: 'SGLT2 inhibitors',          tc: '#D08A12', match: /sglt2/i },
-      { img: 'ssri',       label: 'SSRIs & SNRIs',             tc: '#D0478C', match: /ssri/i },
-      { img: 'evidence',   label: 'Antidepressant evidence',   tc: '#D0478C', match: /myths vs studies/i },
-      { img: 'leadership', label: 'Clinical leadership',       tc: '#3D7FD1', match: /expertise around/i },
-      { img: 'retain',     label: 'Retaining senior clinicians', tc: '#3D7FD1', match: /retain senior/i }
-    ];
-    const subs = document.querySelectorAll('#eduSections .edu-sub');
-    EDU_SERIES.forEach((series, i) => {
-      const sub = subs[i]; if (!sub) return;
-      const tiles = TILES.map(t => ({ t, v: series.shorts.find(v => t.match.test(v.title)) })).filter(x => x.v);
-      if (!tiles.length || series.shorts.length < 5) return; // a short series already shows everything
-      const row = document.createElement('ul');
-      row.className = 'topic-tiles';
-      row.setAttribute('role', 'list'); // Safari drops list semantics when the bullets are off
-      row.innerHTML = tiles.map(({ t, v }) => `<li><button type="button" class="topic-tile" style="--tc:${t.tc}" data-id="${v.id}"><img src="assets/topics/${t.img}.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><span>${t.label}</span></button></li>`).join('');
-      sub.querySelector('.edu-sub-intro').after(row);
-      row.addEventListener('click', e => {
-        const b = e.target.closest('.topic-tile'); if (!b) return;
-        const card = sub.querySelector(`.short-card[data-id="${b.dataset.id}"]`); if (!card) return;
-        setShowAll(sub.querySelector('.videos-grid'), true);
-        card.style.setProperty('--tc', b.style.getPropertyValue('--tc'));
-        card.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center', inline: 'center' });
-        card.classList.add('spotlit');
-        card.focus({ preventScroll: true }); // so it is found without seeing the coloured ring
-        setTimeout(() => card.classList.remove('spotlit'), 2200);
-      });
     });
   })();
 
