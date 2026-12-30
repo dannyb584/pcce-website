@@ -481,6 +481,7 @@
     .edu-sub-blurb { color: var(--muted); max-width: 720px; line-height: 1.7; margin-bottom: 1.75rem; font-size: .96rem; }
     .videos-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
     .short-card {
+      display: block; width: 100%; padding: 0; font: inherit; text-align: left;
       position: relative; aspect-ratio: 9 / 16; border-radius: var(--radius);
       overflow: hidden; background: var(--dark); cursor: pointer;
       border: 1px solid var(--border); box-shadow: var(--shadow);
@@ -1781,13 +1782,13 @@
     wrap.innerHTML = EDU_SERIES.map(series => {
       const cards = series.shorts.length
         ? '<div class="videos-grid">' + series.shorts.map(v => `
-            <div class="short-card" data-id="${esc(v.id)}" role="button" tabindex="0" aria-label="Play: ${esc(v.title)}">
+            <button type="button" class="short-card" data-id="${esc(v.id)}" aria-label="Play: ${esc(v.title)}">
               <img class="short-thumb" loading="lazy" src="https://i.ytimg.com/vi/${esc(v.id)}/maxresdefault.jpg" alt="${esc(v.title)}" />
-              <div class="short-overlay">
-                <div class="short-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-                <div class="short-title">${esc(v.title)}</div>
-              </div>
-            </div>`).join('') + '</div>'
+              <span class="short-overlay">
+                <span class="short-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                <span class="short-title">${esc(v.title)}</span>
+              </span>
+            </button>`).join('') + '</div>'
         : '<div class="videos-empty"><strong>Coming soon</strong>New videos in this series will appear here automatically.</div>';
       return `<div class="edu-sub">
         <div class="edu-sub-head">
@@ -1802,10 +1803,14 @@
     wrap.querySelectorAll('.short-card').forEach(card => {
       const play = () => {
         const id = card.dataset.id;
-        card.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+        // The player cannot live inside a button, so the button gives way to a plain box
+        const box = document.createElement('div');
+        box.className = 'short-card is-playing'; box.dataset.id = id;
+        box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+        card.replaceWith(box);
+        box.querySelector('iframe').focus();
       };
       card.addEventListener('click', play);
-      card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
     });
   })();
 
