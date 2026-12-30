@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -37,6 +37,7 @@
       --sky:         #D4ECF3;
       --sky-2:       #E6F4F8;
       --white:       #ffffff;
+      --error:       #A32A2A; /* form errors only */
       --on-dark:     rgba(255,255,255,.8);
       --line-dark:   rgba(255,255,255,.18);
       /* seven type steps */
@@ -55,6 +56,9 @@
     img, svg { display: block; }
     a { color: var(--action); }
     :focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+    main:focus { outline: none; }
+    .skip-link { position: fixed; left: var(--gutter); top: .75rem; z-index: 200; padding: .75rem 1.25rem; border-radius: var(--r-s); background: var(--ink); color: var(--white); font-weight: 600; transform: translateY(-200%); }
+    .skip-link:focus { transform: none; }
     .icon { display: inline-block; width: 1.25em; height: 1.25em; vertical-align: -.25em; margin-right: .35em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
     /* ── SECTION BASE ─────────────────────────────────────── */
@@ -72,7 +76,7 @@
     /* ── BUTTONS AND LINKS ────────────────────────────────── */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .625rem 1.75rem;
-      border: 0; border-radius: var(--r-full); background: var(--action); color: var(--white);
+      border: 1px solid transparent; /* drawn by forced-colours modes */ border-radius: var(--r-full); background: var(--action); color: var(--white);
       font: 600 var(--t2)/1.3 'Inter', sans-serif; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color .2s;
     }
     .btn:hover { background: var(--action-deep); }
@@ -99,16 +103,17 @@
     /* Disclosures */
     details > summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 56px; padding: .75rem 0; cursor: pointer; list-style: none; }
     details > summary::-webkit-details-marker { display: none; }
-    details > summary::after { content: ""; flex: none; width: 14px; height: 14px; color: var(--action);
+    details > summary::after, .show-all-btn::after { content: ""; flex: none; width: 14px; height: 14px; color: var(--action);
       background: linear-gradient(currentColor, currentColor) center / 14px 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 14px no-repeat; }
-    details[open] > summary::after { background: linear-gradient(currentColor, currentColor) center / 14px 2px no-repeat; }
+    details[open] > summary::after, .show-all-btn[aria-expanded="true"]::after { background: linear-gradient(currentColor, currentColor) center / 14px 2px no-repeat; }
     @media (hover: hover) { details > summary:hover { color: var(--action); } }
 
     /* ── NAV ──────────────────────────────────────────────── */
     nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--white); border-bottom: 1px solid var(--line); padding: 0 var(--gutter); }
-    .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: calc(var(--nav) - 1px); }
+    .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 0 1.5rem; min-height: calc(var(--nav) - 1px); }
+    .nav-logo { flex: none; }
     .nav-logo img { width: auto; height: 56px; }
-    .nav-links { display: flex; align-items: center; gap: 1.75rem; list-style: none; }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0 1.75rem; min-width: 0; list-style: none; }
     .nav-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--mid); font-weight: 500; text-decoration: none; transition: color .2s; }
     .nav-links a:hover, .nav-links a[aria-current] { color: var(--action); }
     .nav-links .nav-cta { padding: 0 1.25rem; border: 1.5px solid var(--action); border-radius: var(--r-full); color: var(--action); font-weight: 600; transition: background-color .2s, color .2s; }
@@ -168,6 +173,7 @@
     @media (hover: hover) { :is(#speaking, #publications) details > summary:hover { color: var(--teal-pale); } }
     .talk p { color: var(--on-dark); padding: 0 2rem 1.25rem 0; }
     .stage { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-top: 1.5rem; }
+    .stage:focus-visible { outline-offset: -3px; }
     .stage img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-s); }
     .stage figcaption { font-size: var(--t1); color: var(--on-dark); margin-top: .5rem; line-height: 1.45; }
     .speaking-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 4rem; margin-top: 2.5rem; }
@@ -218,8 +224,9 @@
     .edu-sub-blurb { color: var(--mid); max-width: 72ch; margin: .5rem 0 1.25rem; }
     .edu-sub.is-short { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 1rem 4rem; }
     .edu-sub.is-short .videos-grid { --cols: 4; }
-    .topic-tiles { display: flex; gap: .5rem 1.25rem; overflow-x: auto; padding: .375rem .375rem .75rem; margin: 0 -.375rem .75rem; scroll-snap-type: x proximity; }
-    .topic-tile { flex: 1 0 104px; max-width: 132px; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; gap: .5rem; background: none; border: 0; border-radius: var(--r-m); cursor: pointer; font: 600 var(--t1)/1.25 'Inter', sans-serif; color: var(--ink); text-align: center; }
+    .topic-tiles { display: flex; gap: .5rem 1.25rem; overflow-x: auto; padding: .375rem .375rem .75rem; margin: 0 -.375rem .75rem; scroll-snap-type: x proximity; list-style: none; }
+    .topic-tiles li { flex: 1 0 104px; max-width: 132px; scroll-snap-align: start; }
+    .topic-tile { width: 100%; display: flex; flex-direction: column; align-items: center; gap: .5rem; background: none; border: 0; border-radius: var(--r-m); cursor: pointer; font: 600 var(--t1)/1.25 'Inter', sans-serif; color: var(--ink); text-align: center; }
     .topic-tile img { width: 72px; height: 72px; border-radius: var(--r-full); object-fit: cover; }
     @media (hover: hover) { .topic-tile:hover { color: var(--action); } }
     .videos-grid { --cols: 6; display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 1.5rem 1.25rem; }
@@ -233,7 +240,8 @@
     .short-card.spotlit .short-frame { outline: 4px solid var(--tc, var(--action)); outline-offset: 2px; }
     .short-card.is-playing iframe { width: 100%; height: 100%; border: 0; display: block; }
     .videos-grid:not(.show-all) > .extra, .show-all-btn.narrow-only { display: none; }
-    .show-all-btn { margin-top: 1rem; min-height: 44px; background: none; border: 0; font: 600 var(--t2)/1.3 'Inter', sans-serif; color: var(--action); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+    .show-all-btn { display: inline-flex; align-items: center; gap: .625rem; margin-top: 1rem; min-height: 44px; background: none; border: 0; font: 600 var(--t2)/1.3 'Inter', sans-serif; color: var(--action); cursor: pointer; }
+    .show-all-btn:hover { text-decoration: underline; text-underline-offset: 4px; }
     .videos-empty { color: var(--mid); }
     .videos-empty strong { color: var(--ink); display: block; }
     .elsewhere { display: flex; align-items: center; justify-content: space-between; gap: 2rem 4rem; flex-wrap: wrap; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 2px solid var(--ink); }
@@ -315,6 +323,9 @@
     .form-group label { font-size: var(--t1); font-weight: 600; }
     .form-group :is(input, select, textarea) { width: 100%; min-height: 48px; padding: .625rem .875rem; border: 1px solid var(--field); border-radius: var(--r-s); font: 400 var(--t2)/1.5 'Inter', sans-serif; color: var(--ink); background: var(--white); }
     .form-group ::placeholder { color: #56717c; opacity: 1; }
+    .form-group [aria-invalid="true"] { border: 2px solid var(--error); }
+    .field-error { font-size: var(--t1); font-weight: 600; color: var(--error); }
+    .field-error:empty { display: none; }
     .form-group textarea { resize: vertical; min-height: 120px; }
     .form-submit .btn { min-width: 11.5rem; }
     /* The button itself reports: Send message, Sending, Message sent */
@@ -340,16 +351,16 @@
     .footer-copy { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; font-size: var(--t1); color: var(--on-dark); }
 
     /* ── RESPONSIVE ───────────────────────────────────────── */
-    @media (max-width: 1000px) {
+    @media (max-width: 62.5em) {
       .nav-links { display: none; }
       .hamburger { display: flex; }
       .stage { grid-template-columns: 1fr 1fr; }
       .videos-grid { --cols: 4; }
       .videos-grid:not(.show-all) > .extra-narrow { display: none; }
-      .show-all-btn.narrow-only { display: inline-block; }
+      .show-all-btn.narrow-only { display: inline-flex; }
       .hub-why { grid-template-columns: 1fr 1fr; }
     }
-    @media (max-width: 760px) {
+    @media (max-width: 47.5em) {
       :root { --gutter: 20px; --nav: 64px; }
       html { scroll-padding-top: 40px; }
       section { padding: 2.75rem var(--gutter); }
@@ -401,13 +412,20 @@
       *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
       .link-more .arrow { transform: none !important; }
     }
+    @media (forced-colors: active) {
+      details > summary::after, .show-all-btn::after, .hamburger span { forced-color-adjust: none; color: CanvasText !important; }
+      .hamburger span { background: CanvasText; }
+      .nav-links a[aria-current] { text-decoration: underline; }
+      .short-play { border: 1px solid; }
+    }
     @media print { .quote.is-waiting { opacity: 1; } .hero-photo.is-masked { clip-path: none; } }
   </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 
 <!-- ── NAV ──────────────────────────────────────────────────── -->
-<nav>
+<nav aria-label="Main">
   <div class="nav-inner">
     <a class="nav-logo" href="#hero">
       <img src="assets/logo-420.webp" width="420" height="230" alt="PCCE – Primary Care Clinical Excellence" loading="lazy" decoding="async" />
@@ -438,6 +456,7 @@
   </div>
 </nav>
 
+<main id="main" tabindex="-1">
 <!-- ── HERO ──────────────────────────────────────────────────── -->
 <section id="hero">
   <div class="hero-text">
@@ -551,7 +570,7 @@
         <p>A practical QI toolkit for busy primary care teams — stripping out the jargon and focusing on the methods that drive sustainable, measurable improvement in under-resourced settings.</p>
       </details>
     </div>
-    <div class="stage">
+    <div class="stage" id="stage">
       <figure><img src="assets/stage-strategy-forum.webp" width="800" height="536" alt="Danny Bartlett at CPC Strategy & Policy Forum" loading="lazy" decoding="async" /><figcaption>Strategy &amp; Policy Forum · Clinical Pharmacy Congress</figcaption></figure>
       <figure><img src="assets/stage-cpc.webp" width="800" height="713" alt="Danny Bartlett speaking at Clinical Pharmacy Congress" loading="lazy" decoding="async" /><figcaption>Clinical Pharmacy Congress</figcaption></figure>
       <figure><img src="assets/stage-ielf.webp" width="800" height="539" alt="Danny Bartlett at NHS England iELF Programme" loading="lazy" decoding="async" /><figcaption>NHS England iELF Programme</figcaption></figure>
@@ -833,20 +852,23 @@
           <div class="form-row">
             <div class="form-group">
               <label for="fname">First name</label>
-              <input type="text" id="fname" name="firstName" required placeholder="Jane" />
+              <input type="text" id="fname" name="firstName" autocomplete="given-name" required aria-describedby="fname-error" placeholder="Jane" />
+              <p class="field-error" id="fname-error"></p>
             </div>
             <div class="form-group">
               <label for="lname">Last name</label>
-              <input type="text" id="lname" name="lastName" required placeholder="Smith" />
+              <input type="text" id="lname" name="lastName" autocomplete="family-name" required aria-describedby="lname-error" placeholder="Smith" />
+              <p class="field-error" id="lname-error"></p>
             </div>
           </div>
           <div class="form-group">
             <label for="email">Email address</label>
-            <input type="email" id="email" name="email" required placeholder="jane@yourorganisation.nhs.uk" />
+            <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error" placeholder="jane@yourorganisation.nhs.uk" />
+              <p class="field-error" id="email-error"></p>
           </div>
           <div class="form-group">
             <label for="org">Organisation</label>
-            <input type="text" id="org" name="organisation" placeholder="GP Practice / PCN / ICB / Conference" />
+            <input type="text" id="org" name="organisation" autocomplete="organization" placeholder="GP Practice / PCN / ICB / Conference" />
           </div>
           <div class="form-group">
             <label for="enquiry">I'm interested in…</label>
@@ -864,7 +886,8 @@
           </div>
           <div class="form-group">
             <label for="message">Message</label>
-            <textarea id="message" name="message" required placeholder="Tell me about your event, organisation, or what you have in mind…"></textarea>
+            <textarea id="message" name="message" required aria-describedby="message-error" placeholder="Tell me about your event, organisation, or what you have in mind…"></textarea>
+            <p class="field-error" id="message-error"></p>
           </div>
           <div class="form-submit">
             <button type="submit" class="btn"><span class="swap" id="sendLabel"><span>Send message</span></span></button>
@@ -874,6 +897,8 @@
     </div>
   </div>
 </section>
+
+</main>
 
 <!-- ── FOOTER ─────────────────────────────────────────────────── -->
 <footer>
@@ -937,6 +962,16 @@
     document.querySelectorAll('.voices .quote').forEach(q => { q.classList.add('is-waiting'); seen.observe(q); });
   })();
 
+  // The conference photographs scroll sideways on a phone: then, and only then, the strip takes keyboard focus
+  (() => {
+    const strip = document.getElementById('stage');
+    const set = () => {
+      const on = strip.scrollWidth > strip.clientWidth + 1;
+      for (const [k, v] of [['tabindex', '0'], ['role', 'group'], ['aria-label', 'Conference photographs']]) on ? strip.setAttribute(k, v) : strip.removeAttribute(k);
+    };
+    set(); addEventListener('resize', set);
+  })();
+
   // ── Active nav link on scroll ──────────────────────────────
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav-links a');
@@ -967,10 +1002,24 @@
     setTimeout(() => old.remove(), 220);
   };
 
-  document.getElementById('contactForm').addEventListener('submit', async function(e) {
+  // Errors sit under the field they belong to. Without script the browser's own checks still run.
+  const contactForm = document.getElementById('contactForm');
+  contactForm.noValidate = true;
+  const FIELD_ERRORS = { fname: 'Enter your first name', lname: 'Enter your last name', email: 'Enter your email address', message: 'Enter a message' };
+  const checkField = field => {
+    const ok = field.validity.valid && (!field.required || field.value.trim() !== '');
+    document.getElementById(field.id + '-error').textContent = ok ? '' : field.validity.typeMismatch ? 'Enter a full email address, like name@example.com' : FIELD_ERRORS[field.id];
+    if (ok) field.removeAttribute('aria-invalid'); else field.setAttribute('aria-invalid', 'true');
+    return ok;
+  };
+  contactForm.addEventListener('input', e => { if (e.target.getAttribute('aria-invalid')) checkField(e.target); });
+
+  contactForm.addEventListener('submit', async function(e) {
     e.preventDefault();
     const btn = this.querySelector('button[type=submit]');
     if (btn.getAttribute('aria-disabled') === 'true') return;
+    const wrong = [...this.querySelectorAll('[required]')].filter(f => !checkField(f));
+    if (wrong.length) { wrong[0].focus(); return; }
     btn.setAttribute('aria-disabled', 'true'); // not `disabled`: that would drop keyboard focus
     const note = document.getElementById('form-success');
     note.textContent = '';
@@ -1047,6 +1096,12 @@
     }
   ];
 
+  // "Show all" opens and closes the rest of a series, and says which it is
+  const setShowAll = (grid, open) => {
+    grid.classList.toggle('show-all', open);
+    grid.parentElement.querySelector('.show-all-btn')?.setAttribute('aria-expanded', open);
+  };
+
   (function renderEducation() {
     const wrap = document.getElementById('eduSections');
     if (!wrap) return;
@@ -1063,7 +1118,7 @@
                 <span class="short-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
               </span>
               <span>${esc(plain(v.title))}</span>
-            </button>`).join('') + '</div>' + (series.shorts.length > 4 ? `<button type="button" class="show-all-btn${series.shorts.length > 6 ? '' : ' narrow-only'}">Show all ${series.shorts.length} videos</button>` : '')
+            </button>`).join('') + '</div>' + (series.shorts.length > 4 ? `<button type="button" class="show-all-btn${series.shorts.length > 6 ? '' : ' narrow-only'}" aria-expanded="false">Show all ${series.shorts.length} videos</button>` : '')
         : '<div class="videos-empty"><strong>Coming soon</strong>New videos in this series will appear here automatically.</div>';
       return `<div class="edu-sub${series.shorts.length && series.shorts.length < 5 ? ' is-short' : ''}">
         <div class="edu-sub-intro">
@@ -1077,11 +1132,10 @@
       </div>`;
     }).join('');
 
-    const showAll = grid => { grid.classList.add('show-all'); grid.parentElement.querySelector('.show-all-btn')?.remove(); };
     wrap.addEventListener('click', e => {
       const b = e.target.closest('.show-all-btn'); if (!b) return;
       const grid = b.previousElementSibling, firstNew = [...grid.children].find(c => !c.offsetParent);
-      showAll(grid); firstNew?.focus();
+      setShowAll(grid, !grid.classList.contains('show-all')); firstNew?.focus();
     });
 
     document.querySelectorAll('.short-thumb, .preview-shorts img').forEach(img => {
@@ -1125,18 +1179,19 @@
       const sub = subs[i]; if (!sub) return;
       const tiles = TILES.map(t => ({ t, v: series.shorts.find(v => t.match.test(v.title)) })).filter(x => x.v);
       if (!tiles.length || series.shorts.length < 5) return; // a short series already shows everything
-      const row = document.createElement('div');
+      const row = document.createElement('ul');
       row.className = 'topic-tiles';
-      row.setAttribute('role', 'list');
-      row.innerHTML = tiles.map(({ t, v }) => `<button type="button" class="topic-tile" role="listitem" style="--tc:${t.tc}" data-id="${v.id}"><img src="assets/topics/${t.img}.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><span>${t.label}</span></button>`).join('');
+      row.setAttribute('role', 'list'); // Safari drops list semantics when the bullets are off
+      row.innerHTML = tiles.map(({ t, v }) => `<li><button type="button" class="topic-tile" style="--tc:${t.tc}" data-id="${v.id}"><img src="assets/topics/${t.img}.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><span>${t.label}</span></button></li>`).join('');
       sub.querySelector('.edu-sub-intro').after(row);
       row.addEventListener('click', e => {
         const b = e.target.closest('.topic-tile'); if (!b) return;
         const card = sub.querySelector(`.short-card[data-id="${b.dataset.id}"]`); if (!card) return;
-        sub.querySelector('.videos-grid').classList.add('show-all'); sub.querySelector('.show-all-btn')?.remove();
+        setShowAll(sub.querySelector('.videos-grid'), true);
         card.style.setProperty('--tc', b.style.getPropertyValue('--tc'));
         card.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center', inline: 'center' });
         card.classList.add('spotlit');
+        card.focus({ preventScroll: true }); // so it is found without seeing the coloured ring
         setTimeout(() => card.classList.remove('spotlit'), 2200);
       });
     });
