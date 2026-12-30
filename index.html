@@ -117,11 +117,12 @@
     /* ── NAV ──────────────────────────────────────────────── */
     nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--white); border-bottom: 1px solid var(--line); padding: 0 var(--gutter); }
     .nav-inner { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 0 1.5rem; min-height: calc(var(--nav) - 1px); }
-    .nav-logo { flex: none; }
+    .nav-logo { flex: 0 1 auto; min-width: 0; }
     .nav-logo img { width: auto; height: 56px; }
     .nav-links { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0 1.625rem; min-width: 0; list-style: none; }
     .nav-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--mid); font-weight: 500; text-decoration: none; transition: color .2s; }
     .nav-links a:hover, .nav-links a[aria-current] { color: var(--action); }
+    .nav-links a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
     .nav-book { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.25rem; border: 1px solid transparent; border-radius: var(--r-full); background: var(--action); color: var(--white); font-weight: 600; white-space: nowrap; text-decoration: none; transition: background-color .2s, transform .16s cubic-bezier(.2, .7, .3, 1); }
     .nav-book:hover { background: var(--action-deep); }
     .nav-book:active { transform: scale(.97); }
@@ -156,7 +157,7 @@
 
     /* ── PROOF FIGURES ────────────────────────────────────── */
     .proof { background: var(--deeper); padding: 1.5rem var(--gutter); }
-    .proof dl { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 1rem 2rem; }
+    .proof dl { max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; }
     .proof dl > div { display: flex; flex-direction: row-reverse; align-items: center; justify-content: flex-end; gap: 1rem; min-height: 70px; }
     .proof dt { color: var(--on-dark); max-width: 9.5rem; line-height: 1.35; }
     .proof dd { font-family: var(--serif); font-size: clamp(2.25rem, 1.4rem + 2vw, 3.25rem); font-weight: 500; line-height: 1; letter-spacing: -.03em; }
@@ -228,10 +229,7 @@
     .hub-direct { display: grid; grid-template-columns: minmax(0, 7fr) auto; gap: 1.5rem 5rem; align-items: center; margin-top: 4rem; }
     .hub-direct p { max-width: 68ch; }
     .hub-direct p + p { color: var(--mid); margin-top: .75rem; }
-    .hub-direct .btn { padding-left: .5rem; gap: .75rem; }
     .hub-direct small { display: block; font-size: var(--t1); color: var(--mid); margin-top: .5rem; }
-    .teams-badge { display: grid; place-items: center; width: 34px; height: 34px; border-radius: var(--r-full); background: var(--white); }
-    .teams-badge svg { width: 22px; height: 22px; }
 
     /* Quotes: upright, opening mark hung so every line starts on one edge */
     .quote { font-family: var(--serif); font-weight: 400; text-indent: -.42em; }
@@ -251,8 +249,10 @@
     .edu-sub-head { display: flex; align-items: baseline; gap: .25rem 1rem; flex-wrap: wrap; }
     .edu-sub-head h3 { font-family: var(--serif); font-size: var(--t5); font-weight: 500; line-height: 1.25; letter-spacing: -.01em; }
     .edu-sub-blurb { color: var(--on-dark); max-width: 72ch; margin: .5rem 0 1.25rem; }
-    .edu-sub.is-short { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 4rem; }
-    .edu-sub.is-short .videos-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 10.375rem; }
+    .edu-sub.is-short { display: grid; grid-template: auto 1fr / minmax(0, 1fr) auto; gap: 1rem 4rem; }
+    .edu-sub.is-short .videos-grid { grid-column: 2; grid-row: 1 / 3; }
+    .edu-sub.is-short .elsewhere { align-self: end; margin: 0; }
+    .edu-sub.is-short .videos-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: clamp(110px, 15.5vw, 216px); }
     .videos-grid { --cols: 6; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 1.5rem 1.25rem; }
     /* The stills carry their own lettering, so every one gets the same frame: one ratio, one corner, one dark title plate */
     .short-card { display: flex; flex-direction: column; width: 100%; background: var(--deeper); border: 0; border-radius: var(--r-m); overflow: hidden; cursor: pointer; text-align: left; font: 600 var(--t1)/1.4 var(--sans); color: var(--white); }
@@ -264,10 +264,26 @@
     .short-play { box-shadow: 0 0 0 1px rgba(28, 46, 54, .35); position: absolute; left: .625rem; bottom: .625rem; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-full); background: var(--white); color: var(--ink); transition: background-color .2s, color .2s; }
     .short-play svg { width: 18px; height: 18px; margin-left: 2px; fill: currentColor; }
     @media (hover: hover) { .short-card:hover .short-play { background: var(--action); color: var(--white); } }
-    .short-card.is-playing { cursor: default; }
-    .short-card.is-playing iframe { width: 100%; height: 100%; border: 0; display: block; }
-    .more-on-youtube { display: flex; flex-direction: column; justify-content: flex-end; gap: .75rem; min-width: 0; min-height: 8rem; padding: 1.25rem; border: 1px solid var(--line-dark); border-radius: var(--r-m); color: var(--teal-pale); font-weight: 600; text-decoration: none; }
-    .more-on-youtube:hover { border-color: var(--teal-pale); }
+    /* The player opens large, over the page */
+    .player { position: fixed; inset: 0; margin: auto; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; padding: 1.25rem; background: none; color: var(--white); --ring: var(--teal-pale); }
+    .player::backdrop { background: rgba(8, 24, 28, .93); }
+    .player[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; gap: 1rem; }
+    .player-frame { height: 100%; max-height: 860px; max-width: 100%; align-self: end; aspect-ratio: 9 / 16; border-radius: var(--r-m); overflow: hidden; background: var(--ink); }
+    .player-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .player-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: min(100%, 30rem); }
+    .player-bar p { font-weight: 600; line-height: 1.35; }
+    .player-bar button { flex: none; min-height: 44px; padding: 0 1.25rem; border: 0; border-radius: var(--r-full); background: var(--white); color: var(--ink); font: 600 var(--t2) var(--sans); cursor: pointer; }
+    html:has(.player[open]) { overflow: hidden; }
+    @media (max-height: 31em) and (orientation: landscape) {
+      .player[open] { grid-template: minmax(0, 1fr) / auto minmax(0, 16rem); justify-content: center; align-items: center; column-gap: 1.5rem; padding: .75rem; }
+      .player-bar { flex-direction: column; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .player[open] .player-frame { animation: player-in .32s cubic-bezier(.2, .8, .2, 1); }
+      @keyframes player-in { from { opacity: 0; transform: scale(.94); } }
+    }
+    .more-on-youtube { display: flex; flex-direction: column; justify-content: flex-end; gap: .75rem; min-width: 0; min-height: 8rem; padding: 1.25rem; border-radius: var(--r-m); background: var(--teal-pale); color: var(--ink); font-weight: 600; text-decoration: none; }
+    .more-on-youtube:hover { background: var(--white); }
     .more-on-youtube .arrow { width: 1.5em; height: 1.5em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
     .videos-grid:not(.show-all) > .more-on-youtube, .more-on-youtube[hidden] { display: none; }
     .videos-grid:not(.show-all) > .extra, .show-all-btn.narrow-only { display: none; }
@@ -282,7 +298,8 @@
     /* ── ABOUT ────────────────────────────────────────────── */
     .about-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem 5.5rem; align-items: start; }
     /* The photograph was supplied in a round frame, so it stands in an arch that uses all of it */
-    .about-photo { position: relative; max-width: 440px; }
+    .about-side { align-self: stretch; }
+    .about-photo { position: sticky; top: calc(var(--nav) + 2rem); max-width: 440px; }
     .about-photo img { width: 100%; height: auto; border-radius: 999px 999px var(--r-m) var(--r-m); }
     .about-photo::before { content: ""; position: absolute; inset: 1.25rem -1.25rem -1.25rem 1.25rem; border-radius: 999px 999px var(--r-m) var(--r-m); background: var(--green); z-index: -1; }
     #about { position: relative; isolation: isolate; }
@@ -363,7 +380,7 @@
     .field-error { font-size: var(--t1); font-weight: 600; color: var(--error); }
     .field-error:empty { display: none; }
     .form-group textarea { resize: vertical; min-height: 120px; }
-    .form-submit .btn { min-width: 11.5rem; }
+    .form-submit .btn { min-width: min(100%, 11.5rem); }
     /* The button itself reports: Send message, Sending, Message sent */
     .swap { display: inline-grid; justify-items: start; transition: width .32s cubic-bezier(.3, 1.2, .4, 1); }
     .swap > span { grid-area: 1 / 1; white-space: nowrap; }
@@ -392,7 +409,10 @@
     /* ── RESPONSIVE ───────────────────────────────────────── */
     @media (max-width: 68em) {
       .nav-links { display: none; }
-      .hamburger { display: flex; }
+      .hamburger { display: flex; order: -1; }
+      /* If larger text leaves no room for both, Book a meeting drops to a second, unseen line and the menu button stays */
+      .nav-end { flex: 1 1 0; min-width: 48px; flex-flow: row-reverse wrap; gap: 1rem .75rem; height: 52px; padding: 4px 10px 4px 4px; margin-right: -10px; overflow: clip; }
+      .hamburger { margin-right: -10px; }
     }
     @media (max-width: 62.5em) {
       section { padding-block: 5rem; }
@@ -402,15 +422,15 @@
       .offers { gap: 3rem 2rem; }
       .offer-advise { padding: 2.5rem; gap: 1.5rem 2.5rem; }
       .talks { column-gap: 2.5rem; }
+      .proof dl > div { flex: 1 1 13rem; }
       .about-grid { gap: 3rem; }
-      .about-glance dl { grid-template-columns: 1fr 1fr; }
+      .about-glance dl { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
       .pub-book { column-gap: 3rem; }
       .contact-grid { gap: 2.5rem 3rem; }
       .videos-grid { --cols: 4; }
       .videos-grid:not(.show-all) > .extra-narrow { display: none; }
       .show-all-btn.narrow-only { display: inline-flex; }
-      .edu-sub.is-short { column-gap: 2rem; }
-      .edu-sub.is-short .videos-grid { grid-auto-columns: 8.5rem; }
+      .edu-sub.is-short { column-gap: 2.5rem; }
     }
     @media (max-width: 47.5em) {
       :root { --gutter: 20px; --nav: 64px; }
@@ -426,10 +446,10 @@
       .hero-line { margin: .875rem 0 1.375rem; font-size: var(--t2); }
       .section-subtitle { font-size: var(--t2); margin-top: .875rem; }
       .proof { padding: 1.25rem var(--gutter); }
-      .proof dl { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
-      .proof dl > div { min-height: 48px; }
+      .proof dl { display: grid; grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+      .proof dl > div { min-height: 48px; flex-wrap: wrap-reverse; gap: .25rem 1rem; }
       .proof dd { flex: 0 0 7.5rem; }
-      .proof dt { max-width: none; }
+      .proof dt { flex: 1 1 8rem; max-width: none; }
       .offers { grid-template-columns: minmax(0, 1fr); gap: 2.75rem; margin-top: 2.25rem; }
       .offers > .offer { grid-column: 1; }
       .offer-pic { height: auto; aspect-ratio: 3 / 2; }
@@ -452,7 +472,7 @@
       .voices { gap: 2.5rem; margin-top: 2rem; }
       .voice .quote, .more-voices .voice .quote { font-size: 1.1875rem; }
       .more-voices { margin-top: 2.5rem; }
-      .about-photo { width: 74%; margin: 0 auto; }
+      .about-photo { position: relative; top: 0; width: 74%; margin: 0 auto; }
       .about-photo::before { inset: .875rem -.875rem -.875rem .875rem; }
       .about-content > p { font-size: var(--t2); }
       .creds { columns: 1; }
@@ -470,10 +490,9 @@
       .videos-grid { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--gutter); margin-inline: calc(var(--gutter) * -1); padding: 6px var(--gutter) .75rem; }
       .videos-grid > .more-on-youtube { display: none !important; }
       .videos-grid > *, .videos-grid:not(.show-all) > :is(.extra, .extra-narrow) { display: flex; flex: 0 0 9.25rem; scroll-snap-align: start; }
-      .videos-grid > .is-playing { flex-basis: min(16.25rem, 80vw); }
-      .videos-grid:has(.is-playing) { align-items: flex-start; }
       .show-all-btn, .show-all-btn.narrow-only { display: none; }
-      .edu-sub.is-short { grid-template-columns: minmax(0, 1fr); gap: 0; }
+      .edu-sub.is-short { display: block; }
+      .edu-sub.is-short .elsewhere { margin-top: 1.5rem; }
       .edu-sub.is-short .videos-grid { display: flex; }
       .btn { width: 100%; }
       .footer-inner { grid-template-columns: minmax(0, 1fr); }
@@ -509,6 +528,13 @@
       *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
       .link-more .arrow { transform: none !important; }
     }
+    /* Large text: words break and buttons wrap before anything can push the page sideways */
+    main, footer, .player-bar { overflow-wrap: break-word; }
+    .hub-why > *, .hub-direct > *, .about-glance dl > *, .contact-form * { min-width: 0; }
+    :is(.hub-why, .about-glance, .contact-details) :is(p, dd, dt, h3), .talk strong { overflow-wrap: anywhere; }
+    .btn { max-width: 100%; white-space: normal; text-align: center; }
+    .skip-link { max-width: calc(100vw - 2 * var(--gutter)); }
+
     @media (forced-colors: active) {
       details > summary::after, .show-all-btn::after, .hamburger span { forced-color-adjust: none; color: CanvasText !important; }
       .hamburger span { background: CanvasText; }
@@ -738,7 +764,7 @@
 <section id="about">
   <div class="section-inner">
     <div class="about-grid">
-      <div class="about-photo"><img src="assets/danny-speaking-580.webp" width="580" height="715" loading="lazy" decoding="async" alt="Danny Bartlett mid-talk, wearing a headset microphone and a speaker badge" /></div>
+      <div class="about-side"><div class="about-photo"><img src="assets/danny-speaking-580.webp" width="580" height="715" loading="lazy" decoding="async" alt="Danny Bartlett mid-talk, wearing a headset microphone and a speaker badge" /></div></div>
       <div class="about-content">
         <h2 class="section-title">Pharmacist. Educator. Strategist.</h2>
         <p>Danny Bartlett is a national Key Opinion Leader and pharmacist consulting across all aspects of primary care, operating at the intersection of medicines optimisation, prescribing policy, workforce education, and healthcare strategy. As <strong>Clinical Lead for the South East Primary Care School (NHS England)</strong>, he provides regional strategic oversight of multi-professional education across Kent and Medway, Surrey, Sussex, Thames Valley, Hampshire and the Isle of Wight.</p>
@@ -890,7 +916,7 @@
         <p>No committees. No agency delays. No markup. Working directly with Danny means faster decisions, direct access to the thinking behind the content, and clinical education that ships &#8212; created at the clinical coalface and tapped into practising clinicians.</p>
       </div>
       <div>
-        <a class="btn" href="https://outlook.office.com/bookwithme/user/c87cc005ce2d49d09e9eb81901bd0b46@pcce.co.uk?anonymous&ep=signature&ismsaljsauthenabled" target="_blank" rel="noopener"><span class="teams-badge" role="img" aria-label="Microsoft Teams"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="24.5" cy="8.5" r="3.5" fill="#7B83EB"/><path d="M20 13.5h9a1.5 1.5 0 0 1 1.5 1.5v6a5 5 0 0 1-10 0z" fill="#7B83EB"/><circle cx="15" cy="7" r="4.5" fill="#5059C9"/><path d="M9 12h13a1.5 1.5 0 0 1 1.5 1.5V21a7 7 0 0 1-14 0z" fill="#5059C9"/><rect x="2" y="9" width="15" height="15" rx="2.5" fill="#4B53BC"/><path d="M5.5 12.8h8v2.1h-2.9v6.6H8.4v-6.6H5.5z" fill="#fff"/></svg></span>Book a meeting</a>
+        <a class="btn" href="https://outlook.office.com/bookwithme/user/c87cc005ce2d49d09e9eb81901bd0b46@pcce.co.uk?anonymous&ep=signature&ismsaljsauthenabled" target="_blank" rel="noopener">Book a meeting</a>
         <small>A Microsoft Teams invite is sent automatically</small>
       </div>
     </div>
@@ -1001,6 +1027,11 @@
 </main>
 
 <!-- ── FOOTER ─────────────────────────────────────────────────── -->
+<dialog class="player" id="player" aria-labelledby="playerTitle">
+  <div class="player-frame"></div>
+  <div class="player-bar"><p id="playerTitle"></p><button type="button">Close</button></div>
+</dialog>
+
 <footer>
   <div class="footer-inner">
     <ul class="footer-links">
@@ -1069,6 +1100,7 @@
   window.addEventListener('scroll', () => {
     let current = '';
     sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
+    if (current === 'education') current = 'hub'; // the videos belong to Education
     navLinks.forEach(a => {
       if (a.getAttribute('href') === '#' + current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });
@@ -1238,13 +1270,11 @@
       </div>`;
     }).join('');
 
-    let stopPlaying = () => {};
     wrap.addEventListener('click', e => {
       const b = e.target.closest('.show-all-btn'); if (!b) return;
       const grid = b.previousElementSibling, firstNew = [...grid.children].find(c => !c.offsetParent);
       const open = !grid.classList.contains('show-all');
       setShowAll(grid, open); firstNew?.focus();
-      if (!open && !grid.querySelector('.is-playing')?.offsetParent) stopPlaying(); // never leave a hidden video playing
     });
 
     document.querySelectorAll('.short-thumb').forEach(img => {
@@ -1254,18 +1284,24 @@
       img.addEventListener('load', () => { if (img.naturalWidth <= 120) next(); });
     });
 
-    // One video at a time: starting one puts the last one's still picture back (see stopPlaying)
+    // Videos play in one large player over the page; closing it stops the sound and returns to the card
+    const player = document.getElementById('player'), frame = player.querySelector('.player-frame');
+    let from = null;
     wrap.addEventListener('click', e => {
       const card = e.target.closest('button.short-card'); if (!card) return;
-      stopPlaying();
-      // The player cannot live inside a button, so the button gives way to a plain box with the same title
-      const id = card.dataset.id, title = card.lastElementChild.textContent, box = document.createElement('div');
-      box.className = card.className + ' is-playing'; box.dataset.id = id;
-      box.innerHTML = `<span class="short-frame"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="YouTube video player: ${esc(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></span><span>${esc(title)}</span>`;
-      card.replaceWith(box);
-      stopPlaying = () => { box.replaceWith(card); stopPlaying = () => {}; };
-      box.querySelector('iframe').focus();
+      from = card;
+      const title = card.lastElementChild.textContent;
+      document.getElementById('playerTitle').textContent = title;
+      frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${card.dataset.id}?autoplay=1&rel=0&playsinline=1" title="YouTube video player: ${esc(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+      player.showModal();
+      player.querySelector('button').focus();
     });
+    player.querySelector('button').addEventListener('click', () => player.close());
+    player.addEventListener('click', e => { if (e.target === player) player.close(); });
+    player.addEventListener('close', () => { frame.replaceChildren(); from?.focus({ preventScroll: true }); });
+
+    // The TikTok link sits under the last series' introduction
+    wrap.querySelector('.edu-sub.is-short:last-child')?.append(document.querySelector('.elsewhere'));
   })();
 
 </script>
