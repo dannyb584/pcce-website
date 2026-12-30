@@ -51,17 +51,21 @@
     }
     .nav-logo img { height: 68px; display: block; }
     .nav-links { display: flex; gap: 2rem; list-style: none; }
-    .nav-links a { text-decoration: none; color: var(--mid); font-weight: 500; font-size: .95rem; transition: color .2s; }
+    .nav-links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--mid); font-weight: 500; font-size: .95rem; transition: color .2s; }
     .nav-links a:hover { color: var(--teal-dark); }
     .nav-cta { background: var(--teal-dark); color: var(--white) !important; padding: .5rem 1.25rem; border-radius: 50px; transition: background .2s !important; }
     .nav-cta:hover { background: var(--teal-deep) !important; }
-    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+    .hamburger { display: none; flex-direction: column; align-items: center; justify-content: center; gap: 5px; width: 44px; height: 44px; margin-right: -10px; cursor: pointer; padding: 0; background: none; border: none; }
     .hamburger span { display: block; width: 24px; height: 2px; background: var(--mid); border-radius: 2px; }
     .nav-mobile { display: none; }
+    .nav-mobile.open { display: block; padding: .5rem 0 1rem; border-top: 1px solid var(--border); }
+    .nav-mobile ul { list-style: none; }
+    .nav-mobile a { display: flex; align-items: center; min-height: 44px; color: var(--mid); font-weight: 500; text-decoration: none; }
+    .nav-mobile a[href="#contact"] { color: var(--teal-dark); font-weight: 600; }
 
     /* ── HERO ─────────────────────────────────────────────── */
     #hero {
-      min-height: 100vh; padding-top: 88px;
+      min-height: 100vh; min-height: 100svh; padding-top: 88px;
       background: linear-gradient(135deg, var(--dark) 0%, #2a4a56 100%);
       display: flex; align-items: center; overflow: hidden; position: relative;
     }
@@ -185,7 +189,7 @@
     .service-icon svg { width: 26px; height: 26px; }
     .service-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: .6rem; color: var(--dark); }
     .service-card p { font-size: .9rem; color: var(--muted); line-height: 1.7; }
-    .service-card .learn-more { display: inline-flex; align-items: center; gap: .35rem; color: var(--teal-dark); font-size: .88rem; font-weight: 600; margin-top: 1.2rem; text-decoration: none; transition: gap .2s; }
+    .service-card .learn-more { display: inline-flex; align-items: center; min-height: 44px; gap: .35rem; color: var(--teal-dark); font-size: .88rem; font-weight: 600; margin-top: 1.2rem; text-decoration: none; transition: gap .2s; }
     .service-card .learn-more:hover { gap: .6rem; }
 
     /* ── SPEAKING ─────────────────────────────────────────── */
@@ -419,7 +423,7 @@
     .footer-logo-wrap { display: inline-flex; align-items: center; }
     .footer-logo img { height: 110px; display: block; }
     .footer-links { display: flex; justify-content: center; gap: 2rem; list-style: none; margin-bottom: 1.5rem; flex-wrap: wrap; }
-    .footer-links a { color: rgba(255,255,255,.78); text-decoration: none; font-size: .9rem; transition: color .2s; }
+    .footer-links a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; color: rgba(255,255,255,.78); text-decoration: none; font-size: .9rem; transition: color .2s; }
     .footer-links a:hover { color: var(--teal-pale); }
     .footer-copy { font-size: .8rem; }
 
@@ -528,7 +532,7 @@
     .tiktok-embeds { display: flex; gap: 1.25rem; justify-content: center; flex-wrap: wrap; }
     .tiktok-embeds .tiktok-embed { margin: 0 !important; max-width: 325px; min-width: 300px; flex: 0 1 325px; }
     .footer-social { display: flex; gap: .85rem; justify-content: center; margin: 0 0 1.5rem; }
-    .footer-social a { display: inline-flex; width: 42px; height: 42px; align-items: center; justify-content: center; border-radius: 50%; background: rgba(255,255,255,.08); transition: background .2s ease, transform .2s ease; }
+    .footer-social a { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 50%; background: rgba(255,255,255,.08); transition: background .2s ease, transform .2s ease; }
     .footer-social a:hover { background: var(--teal); transform: translateY(-2px); }
     .footer-social svg { width: 20px; height: 20px; fill: #fff; }
 
@@ -744,19 +748,19 @@
       <li><a href="#publications">Publications</a></li>
       <li><a href="#contact" class="nav-cta">Get in touch</a></li>
     </ul>
-    <button class="hamburger" aria-label="Menu" onclick="toggleMenu()">
+    <button class="hamburger" aria-label="Menu" id="menuButton" aria-expanded="false" aria-controls="navMobile">
       <span></span><span></span><span></span>
     </button>
   </div>
-  <div class="nav-mobile" id="navMobile" style="padding:1rem 5% 1.5rem; border-top:1px solid var(--border);">
-    <ul style="list-style:none;display:flex;flex-direction:column;gap:1rem;">
-      <li><a href="#services" onclick="toggleMenu()" style="color:var(--mid);font-weight:500;text-decoration:none;">Services</a></li>
-      <li><a href="#speaking" onclick="toggleMenu()" style="color:var(--mid);font-weight:500;text-decoration:none;">Speaking</a></li>
-      <li><a href="#hub" onclick="toggleMenu()" style="color:var(--mid);font-weight:500;text-decoration:none;">Education</a></li>
-      <li><a href="#about" onclick="toggleMenu()" style="color:var(--mid);font-weight:500;text-decoration:none;">About</a></li>
-      <li><a href="#testimonials" onclick="toggleMenu()" style="color:var(--mid);font-weight:500;text-decoration:none;">Reviews</a></li>
-      <li><a href="#publications" onclick="toggleMenu()" style="color:var(--mid);font-weight:500;text-decoration:none;">Publications</a></li>
-      <li><a href="#contact" onclick="toggleMenu()" style="color:var(--teal-dark);font-weight:600;text-decoration:none;">Get in touch →</a></li>
+  <div class="nav-mobile" id="navMobile">
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#speaking">Speaking</a></li>
+      <li><a href="#hub">Education</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#contact">Get in touch →</a></li>
     </ul>
   </div>
 </nav>
@@ -1630,10 +1634,14 @@
   })();
 </script>
 <script>
-  function toggleMenu() {
-    const m = document.getElementById('navMobile');
-    m.style.display = m.style.display === 'block' ? 'none' : 'block';
-  }
+  // Phone menu: the button says whether it is open; a link or Escape closes it
+  (() => {
+    const btn = document.getElementById('menuButton'), menu = document.getElementById('navMobile');
+    const set = open => { menu.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); };
+    btn.addEventListener('click', () => set(!menu.classList.contains('open')));
+    menu.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { set(false); btn.focus(); } });
+  })();
 
   // ── Scroll-triggered animations ──────────────────────────
   const observer = new IntersectionObserver((entries) => {
