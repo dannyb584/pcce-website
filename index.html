@@ -352,6 +352,9 @@
 
     /* ── RESPONSIVE ───────────────────────────────────────── */
     @media (max-width: 62.5em) {
+      .pub-list, .about-grid { grid-template-columns: minmax(0, 1fr); }
+      .about-glance dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.5rem; }
+      .contact-grid { gap: 2.5rem 3rem; }
       .nav-links { display: none; }
       .hamburger { display: flex; }
       .stage { grid-template-columns: 1fr 1fr; }
@@ -361,6 +364,7 @@
       .hub-why { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 47.5em) {
+      .about-glance dl { grid-template-columns: 1fr; }
       :root { --gutter: 20px; --nav: 64px; }
       html { scroll-padding-top: 40px; }
       section { padding: 2.75rem var(--gutter); }
