@@ -285,6 +285,8 @@
     .hero-text, .hero-photo-wrap { animation: fadeIn .9s ease forwards; }
     .hero-photo-wrap { animation-delay: .3s; opacity: 0; }
 
+    @supports (hanging-punctuation: first) { .testimonial-card blockquote { text-indent: 0 !important; hanging-punctuation: first; } }
+
     /* ── TESTIMONIALS ─────────────────────────────────────── */
     #testimonials { background: var(--bg); }
     .testimonials-carousel { margin: 3rem calc(var(--gutter) * -1); overflow: hidden; }
@@ -301,7 +303,7 @@
     .testimonials-track .testimonial-card { flex-shrink: 0; width: 420px; }
     .testimonial-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; box-shadow: var(--shadow); }
     .stars { color: var(--green); font-size: 1rem; margin-bottom: 1rem; letter-spacing: 2px; }
-    .testimonial-card blockquote { font-size: .93rem; color: var(--mid); line-height: 1.7; font-style: italic; margin-bottom: 1.25rem; }
+    .testimonial-card blockquote { font-size: .93rem; color: var(--mid); line-height: 1.7; margin-bottom: 1.25rem; text-indent: -.42em; }
     .testimonial-author { display: flex; align-items: center; gap: .75rem; }
     .author-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--teal), var(--green)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: .85rem; flex-shrink: 0; }
     .author-name { font-weight: 600; font-size: .9rem; }
@@ -451,7 +453,7 @@
     .hub-why-card h3 { font-size: 1.1rem; font-weight: 700; color: var(--dark); margin-bottom: .6rem; }
     .hub-why-card p { font-size: .9rem; color: var(--muted); line-height: 1.7; margin-bottom: 1rem; }
     .hub-quote { background: var(--dark); border-radius: var(--radius); padding: 2.5rem 3rem; margin-top: 3rem; text-align: center; }
-    .hub-quote blockquote { font-size: clamp(1.1rem, 2vw, 1.35rem); font-style: italic; color: rgba(255,255,255,.9); line-height: 1.65; margin-bottom: 1rem; font-weight: 300; }
+    .hub-quote blockquote { font-size: clamp(1.1rem, 2vw, 1.35rem); color: rgba(255,255,255,.9); line-height: 1.65; margin-bottom: 1rem; font-weight: 400; }
     .hub-quote cite { font-size: .85rem; color: var(--teal-pale); font-style: normal; font-weight: 600; }
     .hub-collab { margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; background: var(--green-light); border: 1px solid rgba(125,194,66,.25); border-radius: var(--radius); padding: 2.25rem 2.5rem; }
     .hub-collab-head h3 { font-size: 1.2rem; font-weight: 800; color: var(--dark); margin-bottom: .75rem; }
@@ -1196,7 +1198,7 @@
         <!-- Set 1 -->
         <div class="testimonial-card">
           <div class="stars">★★★★★</div>
-          <blockquote>"Danny is a consummate professional. He's a popular speaker at our events. He speaks with clarity and confidence on a whole range of issues relevant to NHS and wider healthcare professionals. He's collaborative and extremely supportive of what our events have been trying to achieve. He's also delivered brilliant in-person training to our own teams to get them up to speed with the pharmacy landscape. I wouldn't hesitate to recommend working with Danny."</blockquote>
+          <blockquote>“Danny is a consummate professional. He’s a popular speaker at our events. He speaks with clarity and confidence on a whole range of issues relevant to NHS and wider healthcare professionals. He’s collaborative and extremely supportive of what our events have been trying to achieve. He’s also delivered brilliant in-person training to our own teams to get them up to speed with the pharmacy landscape. I wouldn’t hesitate to recommend working with Danny.”</blockquote>
           <div class="testimonial-author">
             <div class="author-avatar">LR</div>
             <div>
@@ -1207,7 +1209,7 @@
         </div>
         <div class="testimonial-card">
           <div class="stars">★★★★★</div>
-          <blockquote>"Danny personifies all that is positive about the new generation of pharmacists. His strategic thinking, presentational skills and problem solving are all grounded in advanced clinical practice but with peripheral vision that goes much further than medicines. He has an extremely valuable combination of applied intelligence and practical experience that is rare but powerful. This allows him to see unusual solutions and to convey them effectively."</blockquote>
+          <blockquote>“Danny personifies all that is positive about the new generation of pharmacists. His strategic thinking, presentational skills and problem solving are all grounded in advanced clinical practice but with peripheral vision that goes much further than medicines. He has an extremely valuable combination of applied intelligence and practical experience that is rare but powerful. This allows him to see unusual solutions and to convey them effectively.”</blockquote>
           <div class="testimonial-author">
             <div class="author-avatar">DT</div>
             <div>
@@ -1218,7 +1220,7 @@
         </div>
         <div class="testimonial-card">
           <div class="stars">★★★★★</div>
-          <blockquote>"Danny is an absolute star! He's friendly, knowledgeable, and effective at whatever he gets involved in. He always seems to make training and education fun and inspiring..."</blockquote>
+          <blockquote>“Danny is an absolute star! He’s friendly, knowledgeable, and effective at whatever he gets involved in. He always seems to make training and education fun and inspiring...”</blockquote>
           <div class="testimonial-author">
             <div class="author-avatar">MM</div>
             <div>
@@ -1229,7 +1231,7 @@
         </div>
         <div class="testimonial-card">
           <div class="stars">★★★★★</div>
-          <blockquote>"Danny brings an impressive combination of authenticity in his clinical practice, with superb approachability in his communication skills. His ability to take the complex in policy to making things tangible in the doing of it in real-world practice simpler, is first-rate. Whether sharing his care experiences on stage as a speaker, or leading/coaching in educational settings, he is exemplary and impactful in his work delivery."</blockquote>
+          <blockquote>“Danny brings an impressive combination of authenticity in his clinical practice, with superb approachability in his communication skills. His ability to take the complex in policy to making things tangible in the doing of it in real-world practice simpler, is first-rate. Whether sharing his care experiences on stage as a speaker, or leading/coaching in educational settings, he is exemplary and impactful in his work delivery.”</blockquote>
           <div class="testimonial-author">
             <div class="author-avatar">ML</div>
             <div>
@@ -1240,7 +1242,7 @@
         </div>
         <div class="testimonial-card">
           <div class="stars">★★★★★</div>
-          <blockquote>"Danny has made a significant contribution to the development of pharmacy professionals across the UK. What sets him apart is his ability to connect theory with real-world practice, helping people develop the confidence, perspective and leadership skills needed to influence change in increasingly complex healthcare systems."</blockquote>
+          <blockquote>“Danny has made a significant contribution to the development of pharmacy professionals across the UK. What sets him apart is his ability to connect theory with real-world practice, helping people develop the confidence, perspective and leadership skills needed to influence change in increasingly complex healthcare systems.”</blockquote>
           <div class="testimonial-author">
             <div class="author-avatar">EM</div>
             <div>
@@ -1251,7 +1253,7 @@
         </div>
         <div class="testimonial-card">
           <div class="stars">★★★★★</div>
-          <blockquote>"It has been a pleasure working with Danny to create educational resources that aim to improve outcomes for many patients living with cardio-renal-metabolic conditions across the UK. Danny's passion for patient care is clear to see and it has been energising working together throughout this project in recognising and managing this patient population earlier in the care pathway."</blockquote>
+          <blockquote>“It has been a pleasure working with Danny to create educational resources that aim to improve outcomes for many patients living with cardio-renal-metabolic conditions across the UK. Danny’s passion for patient care is clear to see and it has been energising working together throughout this project in recognising and managing this patient population earlier in the care pathway.”</blockquote>
           <div class="testimonial-author">
             <div class="author-avatar">HV</div>
             <div>
@@ -1263,7 +1265,7 @@
         <!-- Duplicate set for seamless loop -->
         <div class="testimonial-card">
           <div class="stars">★★★★★</div>
-          <blockquote>"Danny is a consummate professional. He's a popular speaker at our events. He speaks with clarity and confidence on a whole range of issues relevant to NHS and wider healthcare professionals. He's collaborative and extremely supportive of what our events have been trying to achieve. He's also delivered brilliant in-person training to our own teams to get them up to speed with the pharmacy landscape. I wouldn't hesitate to recommend working with Danny."</blockquote>
+          <blockquote>“Danny is a consummate professional. He’s a popular speaker at our events. He speaks with clarity and confidence on a whole range of issues relevant to NHS and wider healthcare professionals. He’s collaborative and extremely supportive of what our events have been trying to achieve. He’s also delivered brilliant in-person training to our own teams to get them up to speed with the pharmacy landscape. I wouldn’t hesitate to recommend working with Danny.”</blockquote>
           <div class="testimonial-author">
             <div class="author-avatar">LR</div>
             <div>
@@ -1274,7 +1276,7 @@
         </div>
         <div class="testimonial-card">
           <div class="stars">★★★★★</div>
-          <blockquote>"Danny personifies all that is positive about the new generation of pharmacists. His strategic thinking, presentational skills and problem solving are all grounded in advanced clinical practice but with peripheral vision that goes much further than medicines. He has an extremely valuable combination of applied intelligence and practical experience that is rare but powerful. This allows him to see unusual solutions and to convey them effectively."</blockquote>
+          <blockquote>“Danny personifies all that is positive about the new generation of pharmacists. His strategic thinking, presentational skills and problem solving are all grounded in advanced clinical practice but with peripheral vision that goes much further than medicines. He has an extremely valuable combination of applied intelligence and practical experience that is rare but powerful. This allows him to see unusual solutions and to convey them effectively.”</blockquote>
           <div class="testimonial-author">
             <div class="author-avatar">DT</div>
             <div>
@@ -1285,7 +1287,7 @@
         </div>
         <div class="testimonial-card">
           <div class="stars">★★★★★</div>
-          <blockquote>"Danny is an absolute star! He's friendly, knowledgeable, and effective at whatever he gets involved in. He always seems to make training and education fun and inspiring..."</blockquote>
+          <blockquote>“Danny is an absolute star! He’s friendly, knowledgeable, and effective at whatever he gets involved in. He always seems to make training and education fun and inspiring...”</blockquote>
           <div class="testimonial-author">
             <div class="author-avatar">MM</div>
             <div>
@@ -1296,7 +1298,7 @@
         </div>
         <div class="testimonial-card">
           <div class="stars">★★★★★</div>
-          <blockquote>"Danny brings an impressive combination of authenticity in his clinical practice, with superb approachability in his communication skills. His ability to take the complex in policy to making things tangible in the doing of it in real-world practice simpler, is first-rate. Whether sharing his care experiences on stage as a speaker, or leading/coaching in educational settings, he is exemplary and impactful in his work delivery."</blockquote>
+          <blockquote>“Danny brings an impressive combination of authenticity in his clinical practice, with superb approachability in his communication skills. His ability to take the complex in policy to making things tangible in the doing of it in real-world practice simpler, is first-rate. Whether sharing his care experiences on stage as a speaker, or leading/coaching in educational settings, he is exemplary and impactful in his work delivery.”</blockquote>
           <div class="testimonial-author">
             <div class="author-avatar">ML</div>
             <div>
@@ -1307,7 +1309,7 @@
         </div>
         <div class="testimonial-card">
           <div class="stars">★★★★★</div>
-          <blockquote>"Danny has made a significant contribution to the development of pharmacy professionals across the UK. What sets him apart is his ability to connect theory with real-world practice, helping people develop the confidence, perspective and leadership skills needed to influence change in increasingly complex healthcare systems."</blockquote>
+          <blockquote>“Danny has made a significant contribution to the development of pharmacy professionals across the UK. What sets him apart is his ability to connect theory with real-world practice, helping people develop the confidence, perspective and leadership skills needed to influence change in increasingly complex healthcare systems.”</blockquote>
           <div class="testimonial-author">
             <div class="author-avatar">EM</div>
             <div>
@@ -1319,7 +1321,7 @@
 
         <div class="testimonial-card">
           <div class="stars">★★★★★</div>
-          <blockquote>"It has been a pleasure working with Danny to create educational resources that aim to improve outcomes for many patients living with cardio-renal-metabolic conditions across the UK. Danny's passion for patient care is clear to see and it has been energising working together throughout this project in recognising and managing this patient population earlier in the care pathway."</blockquote>
+          <blockquote>“It has been a pleasure working with Danny to create educational resources that aim to improve outcomes for many patients living with cardio-renal-metabolic conditions across the UK. Danny’s passion for patient care is clear to see and it has been energising working together throughout this project in recognising and managing this patient population earlier in the care pathway.”</blockquote>
           <div class="testimonial-author">
             <div class="author-avatar">HV</div>
             <div>
