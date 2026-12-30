@@ -95,19 +95,19 @@
     .btn-primary {
       display: inline-block; background: var(--teal-dark); color: var(--white);
       padding: .85rem 2rem; border-radius: 50px; font-weight: 600; font-size: 1rem;
-      text-decoration: none; transition: all .2s; border: none; cursor: pointer;
+      text-decoration: none; transition: transform .2s, box-shadow .2s, background-color .2s, border-color .2s; border: none; cursor: pointer;
     }
     .btn-primary:hover { background: var(--teal-deep); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(43,168,177,.4); }
     .btn-green {
       display: inline-block; background: var(--green); color: var(--dark);
       padding: .85rem 2rem; border-radius: 50px; font-weight: 600; font-size: 1rem;
-      text-decoration: none; transition: all .2s; border: none; cursor: pointer;
+      text-decoration: none; transition: transform .2s, box-shadow .2s, background-color .2s, border-color .2s; border: none; cursor: pointer;
     }
     .btn-green:hover { background: #93D25C; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(125,194,66,.4); }
     .btn-outline {
       display: inline-block; background: transparent; color: var(--white);
       padding: .85rem 2rem; border-radius: 50px; font-weight: 600; font-size: 1rem;
-      text-decoration: none; transition: all .2s; border: 1px solid rgba(255,255,255,.35); cursor: pointer;
+      text-decoration: none; transition: transform .2s, box-shadow .2s, background-color .2s, border-color .2s; border: 1px solid rgba(255,255,255,.35); cursor: pointer;
     }
     .btn-outline:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.6); }
     .hero-photo-wrap { display: flex; justify-content: center; }
@@ -169,7 +169,7 @@
     .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
     .service-card {
       background: var(--white); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 2rem; transition: all .3s; position: relative; overflow: hidden;
+      border-radius: var(--radius); padding: 2rem; transition: transform .3s, box-shadow .3s, background-color .3s, border-color .3s; position: relative; overflow: hidden;
     }
     .service-card::before {
       content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
@@ -196,7 +196,7 @@
     .speaking-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; }
     .talk-card {
       background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
-      border-radius: var(--radius); padding: 1.75rem; transition: all .3s;
+      border-radius: var(--radius); padding: 1.75rem; transition: transform .3s, box-shadow .3s, background-color .3s, border-color .3s;
     }
     .talk-card:hover { background: rgba(43,168,177,.1); border-color: rgba(43,168,177,.3); }
     .talk-tag {
@@ -277,7 +277,7 @@
       animation: testimonials-scroll 50s linear infinite;
       width: max-content; padding: 0.5rem 0;
     }
-    .testimonials-track:hover { animation-play-state: paused; }
+    .testimonials-track:hover, .testimonials-track:focus-within { animation-play-state: paused; }
     @keyframes testimonials-scroll {
       0%   { transform: translateX(0); }
       100% { transform: translateX(-50%); }
@@ -299,7 +299,7 @@
     .pub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 3rem; }
     .pub-card {
       background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
-      border-radius: var(--radius); padding: 1.75rem; transition: all .3s;
+      border-radius: var(--radius); padding: 1.75rem; transition: transform .3s, box-shadow .3s, background-color .3s, border-color .3s;
       display: flex; flex-direction: column; gap: .75rem;
     }
     .pub-card:hover { background: rgba(43,168,177,.1); border-color: rgba(43,168,177,.3); transform: translateY(-3px); }
@@ -342,7 +342,7 @@
     .contact-method-text .value { font-size: .95rem; font-weight: 500; color: var(--dark); margin-top: .1rem; }
     .contact-method-text a { color: var(--dark); text-decoration: none; }
     .contact-method-text a:hover { color: var(--teal-dark); }
-    .book-btn { display: block; background: var(--teal-dark); color: white !important; text-align: center; text-decoration: none; padding: .9rem 1.5rem; border-radius: var(--radius); font-weight: 600; font-size: .95rem; margin-top: 1.75rem; transition: all .2s; box-shadow: var(--shadow); }
+    .book-btn { display: block; background: var(--teal-dark); color: white !important; text-align: center; text-decoration: none; padding: .9rem 1.5rem; border-radius: var(--radius); font-weight: 600; font-size: .95rem; margin-top: 1.75rem; transition: transform .2s, box-shadow .2s, background-color .2s, border-color .2s; box-shadow: var(--shadow); }
     .book-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
     .contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
@@ -426,7 +426,7 @@
     /* ── CLINICAL EDUCATION HUB ───────────────────────────────── */
     #hub { background: linear-gradient(160deg, var(--bg) 0%, rgba(43,168,177,.06) 100%); }
     .hub-why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
-    .hub-why-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; transition: all .3s; position: relative; overflow: hidden; }
+    .hub-why-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; transition: transform .3s, box-shadow .3s, background-color .3s, border-color .3s; position: relative; overflow: hidden; }
     .hub-why-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--teal), var(--green)); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
     .hub-why-card:hover { box-shadow: var(--shadow-lg); border-color: transparent; transform: translateY(-4px); }
     .hub-why-card:hover::before { transform: scaleX(1); }
@@ -444,7 +444,7 @@
     .hub-collab-point { display: flex; gap: .75rem; align-items: flex-start; font-size: .9rem; color: var(--mid); line-height: 1.6; }
     .hub-collab-point::before { content: "\25B8"; color: var(--green-dark); flex-shrink: 0; margin-top: .1rem; }
     .hub-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2.5rem; }
-    .hub-pragmatic-btn { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.25rem; background: var(--teal-dark); color: var(--white); text-decoration: none; font-weight: 600; font-size: .92rem; padding: .75rem 1.5rem; border-radius: 50px; transition: all .2s; box-shadow: 0 4px 14px rgba(43,168,177,.25); }
+    .hub-pragmatic-btn { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.25rem; background: var(--teal-dark); color: var(--white); text-decoration: none; font-weight: 600; font-size: .92rem; padding: .75rem 1.5rem; border-radius: 50px; transition: transform .2s, box-shadow .2s, background-color .2s, border-color .2s; box-shadow: 0 4px 14px rgba(43,168,177,.25); }
     .hub-pragmatic-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(43,168,177,.4); }
     .hub-pragmatic { margin-top: 2.5rem; padding: 1.75rem 2rem 1.75rem 1.75rem; border-left: 4px solid var(--teal); background: var(--white); border-radius: 0 var(--radius) var(--radius) 0; box-shadow: var(--shadow); }
     .hub-pragmatic p { font-size: 1rem; color: var(--dark); line-height: 1.75; font-weight: 500; margin-bottom: .65rem; }
@@ -565,6 +565,8 @@
         transition-duration: .001ms !important; scroll-behavior: auto !important;
       }
       .gallery-track, .testimonials-track { animation: none !important; }
+      .photo-gallery, .testimonials-carousel { overflow-x: auto; scroll-snap-type: x proximity; }
+      .gallery-item, .testimonial-card { scroll-snap-align: start; }
     }
 
     /* ── RESPONSIVE ───────────────────────────────────────── */
