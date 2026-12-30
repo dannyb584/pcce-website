@@ -1061,6 +1061,7 @@
     const set = open => { menu.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); };
     btn.addEventListener('click', () => set(!menu.classList.contains('open')));
     menu.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+    new ResizeObserver(() => { if (!btn.offsetParent) set(false); }).observe(btn); // the full menu has taken over
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { set(false); btn.focus(); } });
   })();
 
