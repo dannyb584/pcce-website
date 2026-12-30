@@ -348,6 +348,8 @@
       border-color: rgba(43,168,177,.3);
     }
 
+    .icon { width: 1.25em; height: 1.25em; vertical-align: -.25em; margin-right: .35em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
     /* ── CONTACT ──────────────────────────────────────────── */
     #contact { background: var(--white); }
     .contact-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 5rem; align-items: start; margin-top: 3rem; }
@@ -1442,7 +1444,7 @@
         </div>
         <a href="https://outlook.office.com/bookwithme/user/c87cc005ce2d49d09e9eb81901bd0b46@pcce.co.uk?anonymous&ep=signature&ismsaljsauthenabled"
            target="_blank" rel="noopener" class="book-btn">
-          📅 &nbsp;Book a meeting directly in Danny's calendar
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v4M16 3v4M4 10h16M6 5h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg> Book a meeting directly in Danny's calendar
         </a>
       </div>
       <div>
@@ -1486,7 +1488,7 @@
           <div class="form-submit">
             <button type="submit" class="btn-primary">Send message</button>
           </div>
-          <div id="form-success">✓ Message sent! Danny will be in touch soon.</div>
+          <div id="form-success"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Message sent! Danny will be in touch soon.</div>
         </form>
       </div>
     </div>
