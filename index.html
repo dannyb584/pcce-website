@@ -1770,7 +1770,7 @@
         { id: 'jQhUiEYLv5M', title: 'How Do GLP-1 Weight-Loss Jabs Actually Work? 💉' },
         { id: '1_SOTHTNIhA', title: 'How Co-careldopa Actually Works 🧠' },
         { id: 'Qw4OejeOuIk', title: "SGLT2i's — The Diabetes Pill That Made a Room of Cardiologists Gasp 💊" },
-        { id: 'TII6ds7Qd-s', title: 'SSRIs &amp; SNRIs Explained by a Pharmacist 💊' },
+        { id: 'TII6ds7Qd-s', title: 'SSRIs & SNRIs Explained by a Pharmacist 💊' },
         { id: '78j6NRIsgrM', title: 'Antidepressants: The Myths vs Studies 💊' },
         { id: 'jI_DpCFIp78', title: 'How Oxycodone Works 💊' },
         { id: 'RCem4QFmMmA', title: 'How Morphine Actually Works 💊' },
@@ -1842,7 +1842,7 @@
     const subs = document.querySelectorAll('#eduSections .edu-sub');
     EDU_SERIES.forEach((series, i) => {
       const sub = subs[i]; if (!sub) return;
-      const tiles = TILES.map(t => ({ t, v: series.shorts.find(v => t.match.test(v.title.replace(/&amp;/g, '&'))) })).filter(x => x.v);
+      const tiles = TILES.map(t => ({ t, v: series.shorts.find(v => t.match.test(v.title)) })).filter(x => x.v);
       if (!tiles.length) return;
       const row = document.createElement('div');
       row.className = 'topic-tiles';
